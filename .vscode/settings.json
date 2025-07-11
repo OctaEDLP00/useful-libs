@@ -1,0 +1,30 @@
+{
+	"[yaml]": {
+		"editor.indentSize": "tabSize",
+    "editor.defaultFormatter": "biomejs.biome",
+	},
+	"[typescript]": {
+    "editor.defaultFormatter": "biomejs.biome",
+	},
+	"[javascript]": {
+    "editor.defaultFormatter": "biomejs.biome",
+	},
+	"[json]": {
+    "editor.defaultFormatter": "biomejs.biome",
+	},
+	"[jsonc]": {
+    "editor.defaultFormatter": "biomejs.biome",
+	},
+	"explorer.fileNesting.patterns": {
+		"*.ts": "${capture}.d.ts",
+	},
+	"editor.defaultFormatter": "biomejs.biome",
+	"json.schemas": [
+		{
+			"fileMatch": [
+				"/biome.{json,jsonc}"
+			],
+			"url": "https://biomejs.dev/schemas/1.9.4/schema.json"
+		}
+	]
+}

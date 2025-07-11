@@ -1,0 +1,51 @@
+{
+	"name": "useful-libs",
+	"version": "0.0.1",
+	"description": "",
+	"type": "module",
+	"license": "MIT",
+	"scripts": {
+		"build": "pnpm -r --filter=\"./packages/*\" run build",
+		"test": "pnpm -r --filter=\"./packages/*\" run test",
+		"lint": "pnpm -r --filter=\"./packages/*\" run lint",
+    "format": "pnpm -r --filter=\"./packages/*\" run format",
+		"pack": "pnpm -r --filter=\"./packages/*\" run publish pack",
+		"publish": "pnpm -r --filter=\"./packages/*\" run publish --access public",
+		"release": "pnpm -r --filter=\"./packages/*\" run release --first-realease"
+	},
+	"engines": {
+		"node": ">=18",
+		"pnpm": ">=9.0.0"
+	},
+	"keywords": [
+		"typescript",
+		"ts",
+		"dom",
+		"log",
+		"javascript"
+	],
+	"funding": [
+		{
+			"type": "Patreon",
+			"url": "https://patreon.com/"
+		},
+		{
+			"type": "Paypal",
+			"url": "https://paypal.com/"
+		}
+	],
+	"author": "OctaEDLP00 <octavio.pincha@gmail.com> (https://github.com/OctaEDLP00)",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OctaEDLP00/useful-libs"
+	},
+	"bugs": {
+		"email": "octavio.pincha@gmail.com",
+		"url": "https://github.com/OctaEDLP00/useful-libs/issues"
+	},
+	"workspaces": {
+		"packages": [
+      "packages/*"
+    ]
+	}
+}

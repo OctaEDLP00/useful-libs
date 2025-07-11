@@ -1,0 +1,33 @@
+{
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "files": [
+    "index.ts",
+    "types.d.ts"
+  ],
+  "homepage": "https://github.com/OctaEDLP00/useful-libs",
+  "license": "MIT",
+  "name": "@useful-libs/magnifying-glass",
+  "repository": {
+    "directory": "packages/magnifying-glass",
+    "type": "github",
+    "url": "https://github.com/OctaEDLP00/useful-libs"
+  },
+  "type": "module",
+  "types": "./types.d.ts",
+  "version": "0.0.1",
+  "scripts": {
+    "build": "tsup index.ts --format esm --dts",
+    "test": "",
+		"lint": "",
+    "format": "",
+		"pack": "",
+		"publish": "",
+		"release": ""
+  },
+  "devDependencies": {
+		"@types/node": "22.13.13",
+		"tsup": "8.4.0",
+		"typescript": "5.8.2",
+		"vitest": "3.0.9"
+	}
+}
