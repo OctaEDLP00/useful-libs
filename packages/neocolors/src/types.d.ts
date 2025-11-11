@@ -30,7 +30,7 @@ declare global {
   interface String {}
 }
 
-interface Color {
+interface Neocolors {
   bgBlackBright: string
   bgBlueBright: string
   bgCyanBright: string

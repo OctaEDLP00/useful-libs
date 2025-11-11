@@ -5,17 +5,17 @@ import type {
   MOUSE_EVENT_TYPE,
   REFERRER_POLICY,
   REL_TYPE,
-  TARGET_TYPE
+  TARGET_TYPE,
 } from './consts.ts'
 
 export type TagName = keyof HTMLElementTagNameMap
-type MouseEvt = (typeof MOUSE_EVENT_TYPE)[keyof typeof MOUSE_EVENT_TYPE]
-type KeyboardEvt = (typeof KEYBOARD_EVENT_TYPE)[keyof typeof KEYBOARD_EVENT_TYPE]
-type ReferrerPolicy = (typeof REFERRER_POLICY)[keyof typeof REFERRER_POLICY]
-type InputType = (typeof INPUT_TYPE)[keyof typeof INPUT_TYPE]
-type Target = (typeof TARGET_TYPE)[keyof typeof TARGET_TYPE]
-type Rel = (typeof REL_TYPE)[keyof typeof REL_TYPE]
-type Locale = (typeof LOCALE_TYPE)[keyof typeof LOCALE_TYPE]
+export type MouseEvt = (typeof MOUSE_EVENT_TYPE)[keyof typeof MOUSE_EVENT_TYPE]
+export type KeyboardEvt = (typeof KEYBOARD_EVENT_TYPE)[keyof typeof KEYBOARD_EVENT_TYPE]
+export type ReferrerPolicy = (typeof REFERRER_POLICY)[keyof typeof REFERRER_POLICY]
+export type InputType = (typeof INPUT_TYPE)[keyof typeof INPUT_TYPE]
+export type Target = (typeof TARGET_TYPE)[keyof typeof TARGET_TYPE]
+export type Rel = (typeof REL_TYPE)[keyof typeof REL_TYPE]
+export type Locale = (typeof LOCALE_TYPE)[keyof typeof LOCALE_TYPE]
 export type TruthyFalsy = 'Truthy' | 'Falsy'
 export type Args =
   | number
@@ -32,35 +32,33 @@ export type Args =
   | Set<unknown>
   | Date
 
-type Event = MouseEvt | KeyboardEvt
-type ON = 'on' | 'sentences'
-type OFF = 'off' | 'none'
-type BooleanType = boolean | 'true' | 'false'
-type Autocomplete = ON
+export type Event = MouseEvt | KeyboardEvt
+export type ON = 'on' | 'sentences'
+export type OFF = 'off' | 'none'
+export type BooleanType = boolean | 'true' | 'false'
+export type Autocomplete = ON
 
 export interface Options {
   localeString?: Locale
   date?: Date
 }
 
-type Attributes<T extends TagName> = Partial<HTMLElementTagNameMap[T]> & {
+export type Attributes<T extends TagName> = Partial<HTMLElementTagNameMap[T]> & {
   [key: string]: unknown
 }
 
 declare global {
-  interface Date {
+  interface NewDate extends Date {
     localeDate(optionsOrLocaleString?: Options | Locale, date?: Date): Date
     format(formatStr: string): string
   }
 
-  interface String {
-
-  }
+  interface NewString extends String {}
 }
 
-declare class IDOM {
-  $query<T extends Element>(selector: string, context: Document| T): T | null
-  $queryAll<T extends Element>(selector: string, context: Document|T): NodeListOf<T>
+export declare class IDOM {
+  $query<T extends Element>(selector: string, context: Document | T): T | null
+  $queryAll<T extends Element>(selector: string, context: Document | T): NodeListOf<T>
   $class(cls: string): HTMLCollectionOf<Element>
   $className(cls: string): HTMLCollectionOf<Element>
   $id(id: string): HTMLElement | null
@@ -71,15 +69,15 @@ declare class IDOM {
   // $appendChild<T extends Node>(node: T): T
   $remove<T extends Element>(element: T): void
   $addEL<T extends Element>(
-		element: T,
-		typeEvent: Event,
-		listener: () => EventListenerOrEventListenerObject,
-		options?: boolean | AddEventListenerOptions
+    element: T,
+    typeEvent: Event,
+    listener: () => EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions,
   ): void
-	$removeEL<T extends Element>(
-		element: T,
-		typeEvent: Event,
-		listener: () => EventListenerOrEventListenerObject,
-		options?: boolean | EventListenerOptions
-	): void
+  $removeEL<T extends Element>(
+    element: T,
+    typeEvent: Event,
+    listener: () => EventListenerOrEventListenerObject,
+    options?: boolean | EventListenerOptions,
+  ): void
 }

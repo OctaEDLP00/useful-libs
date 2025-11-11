@@ -1,16 +1,10 @@
-import type { Locale, Options } from './types.d'
+import type { Locale, Options } from './types.js'
 
-Date.prototype.localeDate = (
-  optionsOrLocaleString?: Options | Locale,
-  date?: Date
-): Date => {
+const localeDate = (optionsOrLocaleString?: Options | Locale, date?: Date): Date => {
   let localeStr: Locale = 'en-US'
   let d: Date = new Date()
 
-  if (
-    typeof optionsOrLocaleString === 'object' &&
-    optionsOrLocaleString !== null
-  ) {
+  if (typeof optionsOrLocaleString === 'object' && optionsOrLocaleString !== null) {
     const { localeString, date } = optionsOrLocaleString
     localeStr = localeString || 'en-US'
     d = date || new Date()
@@ -22,7 +16,7 @@ Date.prototype.localeDate = (
   return new Date(d.toLocaleString(localeStr))
 }
 
-Date.prototype.format = function (formatStr: string): string {
+const format = function (this: Date, formatStr: string): string {
   const year = this.getFullYear().toString()
   const month = (this.getMonth() + 1).toString().padStart(2, '0')
   const day = this.getDay().toString().padStart(2, '0')

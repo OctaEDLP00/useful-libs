@@ -1,51 +1,65 @@
 {
-	"name": "useful-libs",
-	"version": "0.0.1",
-	"description": "",
-	"type": "module",
-	"license": "MIT",
-	"scripts": {
-		"build": "pnpm -r --filter=\"./packages/*\" run build",
-		"test": "pnpm -r --filter=\"./packages/*\" run test",
-		"lint": "pnpm -r --filter=\"./packages/*\" run lint",
+  "author": "OctaEDLP00 <octavio.pincha@gmail.com> (https://github.com/OctaEDLP00)",
+  "bugs": {
+    "email": "octavio.pincha@gmail.com",
+    "url": "https://github.com/OctaEDLP00/useful-libs/issues"
+  },
+  "description": "",
+  "devDependencies": {
+    "@types/eslint": "9.6.1",
+    "@types/node": "24.0.13",
+    "@typescript-eslint/eslint-plugin": "8.36.0",
+    "@typescript-eslint/parser": "8.36.0",
+    "eslint": "9.31.0",
+    "eslint-config-love": "121.0.0",
+    "eslint-config-prettier": "10.1.5",
+    "globals": "16.3.0",
+    "tsup": "8.5.0",
+    "typescript": "5.8.3",
+    "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=9.0.0"
+  },
+  "funding": [
+    {
+      "type": "Patreon",
+      "url": "https://patreon.com/"
+    },
+    {
+      "type": "Paypal",
+      "url": "https://paypal.com/"
+    }
+  ],
+  "keywords": [
+    "typescript",
+    "ts",
+    "dom",
+    "log",
+    "javascript"
+  ],
+  "license": "MIT",
+  "name": "useful-libs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OctaEDLP00/useful-libs"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter=\"./packages/*\" run build && pnpm run build:organize",
+    "build:organize": "node scripts/organize-build.js",
     "format": "pnpm -r --filter=\"./packages/*\" run format",
-		"pack": "pnpm -r --filter=\"./packages/*\" run publish pack",
-		"publish": "pnpm -r --filter=\"./packages/*\" run publish --access public",
-		"release": "pnpm -r --filter=\"./packages/*\" run release --first-realease"
-	},
-	"engines": {
-		"node": ">=18",
-		"pnpm": ">=9.0.0"
-	},
-	"keywords": [
-		"typescript",
-		"ts",
-		"dom",
-		"log",
-		"javascript"
-	],
-	"funding": [
-		{
-			"type": "Patreon",
-			"url": "https://patreon.com/"
-		},
-		{
-			"type": "Paypal",
-			"url": "https://paypal.com/"
-		}
-	],
-	"author": "OctaEDLP00 <octavio.pincha@gmail.com> (https://github.com/OctaEDLP00)",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/OctaEDLP00/useful-libs"
-	},
-	"bugs": {
-		"email": "octavio.pincha@gmail.com",
-		"url": "https://github.com/OctaEDLP00/useful-libs/issues"
-	},
-	"workspaces": {
-		"packages": [
+    "lint": "pnpm -r --filter=\"./packages/*\" run lint",
+    "pack": "pnpm -r --filter=\"./packages/*\" run publish pack",
+    "publish": "pnpm -r --filter=\"./packages/*\" run publish --access public",
+    "release": "pnpm -r --filter=\"./packages/*\" run release --first-realease",
+    "test": "pnpm -r --filter=\"./packages/*\" run test"
+  },
+  "type": "module",
+  "version": "0.0.1",
+  "workspaces": {
+    "packages": [
       "packages/*"
     ]
-	}
+  }
 }

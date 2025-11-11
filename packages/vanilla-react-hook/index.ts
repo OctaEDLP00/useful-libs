@@ -1,3 +1,3 @@
-export * from './src/types.d'
-export * from './src/use-effect'
-export * from './src/use-state'
+export * from './src/types.d.js'
+export * from './src/use-effect.js'
+export * from './src/use-state.js'

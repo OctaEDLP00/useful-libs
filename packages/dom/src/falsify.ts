@@ -1,4 +1,4 @@
-import type { Args, TruthyFalsy } from './types.d'
+import type { Args, TruthyFalsy } from './types.js'
 
 /**
  * This function checks if a value is falsy or truthy.
@@ -32,12 +32,11 @@ export function isFalsy(args: Args): TruthyFalsy {
   if (args == null) return 'Falsy'
   if (Array.isArray(args) && args instanceof Array) {
     if (args.length === 0) return 'Falsy'
-    if (args.every((value) => isFalsy(value) === 'Falsy')) return 'Falsy'
+    if (args.every(value => isFalsy(value) === 'Falsy')) return 'Falsy'
   }
   if (typeof args === 'object' && args !== null && !(args instanceof Array)) {
     if (Object.keys(args).length === 0) return 'Falsy'
-    if (Object.values(args).every((value) => isFalsy(value) === 'Falsy'))
-      return 'Falsy'
+    if (Object.values(args).every(value => isFalsy(value) === 'Falsy')) return 'Falsy'
   }
   return 'Truthy'
 }

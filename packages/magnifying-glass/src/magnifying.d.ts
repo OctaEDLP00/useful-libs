@@ -1,6 +1,18 @@
 type CursorPos = { cursorX: number; cursorY: number }
-export declare function magnifyingGlass(imgId: string, resultId: string): void
-export declare function getCursorPos(e: MouseEvent | TouchEvent): CursorPos
-export declare function moveLens(e: MouseEvent | TouchEvent): void
 
-export type { CursorPos }
+interface MagnifyingOptions {
+  zoom?: number
+  lensSize?: number
+  lensStyle?: Partial<CSSStyleDeclaration>
+}
+
+interface ReturnMagnifyingGlass {
+  destroy: () => void
+}
+
+declare function magnifyingGlass(
+  $img: HTMLImageElement,
+  options: MagnifyingOptions,
+): ReturnMagnifyingGlass
+
+export { CursorPos, MagnifyingOptions, ReturnMagnifyingGlass }

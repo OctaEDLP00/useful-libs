@@ -19,18 +19,12 @@
   "types": "./types.d.ts",
   "version": "0.0.1",
   "scripts": {
-    "build": "tsup index.ts --format esm --dts",
+    "build": "tsup index.ts --format esm --dts --outDir ../../build/vanilla-react-hook",
     "test": "",
-		"lint": "",
+    "lint": "",
     "format": "",
-		"pack": "",
-		"publish": "",
-		"release": ""
-  },
-  "devDependencies": {
-		"@types/node": "22.13.13",
-		"tsup": "8.4.0",
-		"typescript": "5.8.2",
-		"vitest": "3.0.9"
-	}
+    "pack": "",
+    "publish": "",
+    "release": ""
+  }
 }
