@@ -1,0 +1,29 @@
+{
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "files": [
+    "src/falsify.ts",
+    "src/index.d.ts",
+    "index.ts"
+  ],
+  "homepage": "https://github.com/OctaEDLP00/useful-libs",
+  "license": "MIT",
+  "name": "@useful-libs/falsify",
+  "repository": {
+    "directory": "packages/falsify",
+    "type": "github",
+    "url": "https://github.com/OctaEDLP00/useful-libs"
+  },
+  "type": "module",
+  "types": "./types.d.ts",
+  "version": "0.0.1",
+  "scripts": {
+    "build": "tsup index.ts --format esm --dts --outDir ../../build/falsify",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "",
+    "format": "",
+    "pack": "",
+    "publish": "",
+    "release": ""
+  }
+}
