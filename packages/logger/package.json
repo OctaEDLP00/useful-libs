@@ -1,0 +1,28 @@
+{
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "files": [
+    "src/logger",
+    "index.ts"
+  ],
+  "homepage": "https://github.com/OctaEDLP00/useful-libs",
+  "license": "MIT",
+  "name": "@useful-libs/logger",
+  "repository": {
+    "directory": "packages/logger",
+    "type": "github",
+    "url": "https://github.com/OctaEDLP00/useful-libs"
+  },
+  "type": "module",
+  "types": "./types.d.ts",
+  "version": "0.0.1",
+  "scripts": {
+    "build": "tsup index.ts --format esm --dts --outDir ../../build/logger",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "",
+    "format": "",
+    "pack": "",
+    "publish": "",
+    "release": ""
+  }
+}
