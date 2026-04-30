@@ -2,9 +2,9 @@
   "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
   "files": [
     "index.ts",
-    "use-state.ts",
-    "use-effect.ts",
-    "types.d.ts"
+    "src/use-state.ts",
+    "src/use-effect.ts",
+    "src/types.d.ts"
   ],
   "homepage": "https://github.com/OctaEDLP00/useful-libs",
   "license": "MIT",
@@ -20,7 +20,8 @@
   "version": "0.0.1",
   "scripts": {
     "build": "tsup index.ts --format esm --dts --outDir ../../build/vanilla-react-hook",
-    "test": "",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
     "lint": "",
     "format": "",
     "pack": "",
