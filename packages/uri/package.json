@@ -1,0 +1,25 @@
+{
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "files": [],
+  "homepage": "https://github.com/OctaEDLP00/useful-libs",
+  "license": "MIT",
+  "name": "@useful-libs/uri",
+  "repository": {
+    "directory": "packages/uri",
+    "type": "github",
+    "url": "https://github.com/OctaEDLP00/useful-libs"
+  },
+  "type": "module",
+  "types": "./types.d.ts",
+  "version": "0.0.1",
+  "scripts": {
+    "build": "tsup index.ts --format esm --dts --outDir ../../build/uri",
+    "test": "vitest --config ./vitest.config.ts",
+    "coverage": "vitest run --coverage",
+    "lint": "",
+    "format": "",
+    "pack": "",
+    "publish": "",
+    "release": ""
+  }
+}
