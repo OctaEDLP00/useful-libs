@@ -1,31 +1,47 @@
 // @ts-check
+import { defineConfig, globalIgnores } from 'eslint/config'
+import eslint from '@eslint/js'
 import globals from 'globals'
-import configLove from 'eslint-config-love'
+import configLove from 'typescript-eslint'
 import configPrettier from 'eslint-config-prettier'
 
 /** @type {import('eslint').Linter.Config[]} */
-export default [
-  { ignores: ['dist/*'] },
-  { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
-  configPrettier,
-  {
-    languageOptions: { ...globals },
-    files: '**/*.ts',
-    ...configLove,
-    rules: {
-      '@typescript-eslint/triple-slash-reference': 'off',
+export default defineConfig(
+  globalIgnores([
+    'dist/*',
+    'build',
+    'pnpm-lock.yaml',
+    'yarn.lock',
+    'bun.lock',
+    'package-lock.json',
+    '.astro',
+    'node_modules',
+    '.trash',
+    '_trash',
+  ]),
+  [
+    { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+    configPrettier,
+    eslint.configs.recommended,
+    {
+      languageOptions: { ...globals },
+      files: ['**/*.ts'],
+      ...configLove,
+      rules: {
+        '@typescript-eslint/triple-slash-reference': 'off',
+      },
     },
-  },
-  {
-    rules: {
-      '@typescript-eslint/array-type': [
-        'warn',
-        {
-          default: 'generic',
-          readonly: 'array-simple',
-        },
-      ],
-      semi: ['warn', 'single'],
+    {
+      rules: {
+        '@typescript-eslint/array-type': [
+          'warn',
+          {
+            default: 'generic',
+            readonly: 'array-simple',
+          },
+        ],
+        semi: ['warn', 'single'],
+      },
     },
-  },
-]
+  ],
+)

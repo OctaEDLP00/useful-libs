@@ -2,22 +2,14 @@
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
     "paths": {
-      "@packages/*": ["./packages/*"]
+      "@useful-libs/*": ["./packages/*/src"],
+      "@useful-libs/*/dist": ["./packages/*/dist"],
     },
     "strict": true,
-    "noImplicitAny": true,
     "esModuleInterop": true,
-    "strictNullChecks": true,
-    "declaration": true,
-    "isolatedModules": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "target": "ESNext",
-    "module": "node16",
     "moduleResolution": "node16",
-    "outDir": "dist",
-    "checkJs": true,
-    "allowJs": true
+    "module": "node16",
+    "target": "ESNext",
   },
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules"],
 }

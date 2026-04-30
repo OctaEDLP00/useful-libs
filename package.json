@@ -6,21 +6,22 @@
   },
   "description": "",
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/eslint": "9.6.1",
-    "@types/node": "24.0.13",
-    "@typescript-eslint/eslint-plugin": "8.36.0",
-    "@typescript-eslint/parser": "8.36.0",
-    "eslint": "9.31.0",
-    "eslint-config-love": "121.0.0",
-    "eslint-config-prettier": "10.1.5",
-    "globals": "16.3.0",
-    "tsup": "8.5.0",
-    "typescript": "5.8.3",
-    "vitest": "3.2.4"
+    "@types/node": "25.6.0",
+    "typescript-eslint": "8.59.0",
+    "@typescript-eslint/eslint-plugin": "8.59.0",
+    "@typescript-eslint/parser": "8.59.0",
+    "eslint": "10.2.1",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "17.5.0",
+    "tsup": "8.5.1",
+    "typescript": "6.0.3",
+    "vitest": "4.1.5"
   },
   "engines": {
     "node": ">=18",
-    "pnpm": ">=9.0.0"
+    "pnpm": ">=10.33.0"
   },
   "funding": [
     {
@@ -53,13 +54,9 @@
     "pack": "pnpm -r --filter=\"./packages/*\" run publish pack",
     "publish": "pnpm -r --filter=\"./packages/*\" run publish --access public",
     "release": "pnpm -r --filter=\"./packages/*\" run release --first-realease",
-    "test": "pnpm -r --filter=\"./packages/*\" run test"
+    "test": "pnpm -r --filter=\"./packages/*\" run test",
+    "coverage": "pnpm -r --filter=\"./packages/*\" run coverage"
   },
   "type": "module",
-  "version": "0.0.1",
-  "workspaces": {
-    "packages": [
-      "packages/*"
-    ]
-  }
+  "version": "0.0.1"
 }
