@@ -1,0 +1,34 @@
+{
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "files": [
+    "src/browser/BrowserCSVReader.ts",
+    "src/core/CSVParser.ts",
+    "src/core/CSVSerializer.ts",
+    "src/core/CSVTable.ts",
+    "src/core/types.d.ts",
+    "src/node/NodeCSVReader.ts",
+    "index.ts"
+  ],
+  "homepage": "https://github.com/OctaEDLP00/useful-libs",
+  "license": "MIT",
+  "name": "@useful-libs/csvx",
+  "repository": {
+    "directory": "packages/csvx",
+    "type": "github",
+    "url": "https://github.com/OctaEDLP00/useful-libs"
+  },
+  "type": "module",
+  "types": "./src/index.ts",
+  "main": "./src/index.ts",
+  "version": "0.0.1",
+  "scripts": {
+    "build": "tsup index.ts --format esm --dts --outDir ../../build/csvx",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "",
+    "format": "",
+    "pack": "",
+    "publish": "",
+    "release": ""
+  }
+}
