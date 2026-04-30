@@ -1,4 +1,4 @@
-import type { Attributes, Event, IDOM, TagName } from './types.d.js'
+import type { Event, IDOM } from './types.d.js'
 
 export class Dom implements IDOM {
   /**
@@ -68,6 +68,8 @@ export class Dom implements IDOM {
 
   /**
    * Create element document.createElement()
+   * @template {keyof HTMLElementTagNameMap} AT
+   * @typedef {Partial<HTMLElementTagNameMap[AT]> & Record<string, unknown>} Attributes
    * @typedef {keyof HTMLElementTagNameMap} TagName
    * @template [T=TagName]
    * @param {T} tagName
@@ -75,13 +77,14 @@ export class Dom implements IDOM {
    * @example
    * ```js
    *  // with ESModules
-   *  import { $create } from 'useful-lib'
-   *  // with require('')
-   *  const { $create } = require('useful-lib')
+   *  import { $create } from '@useful-lib/dom'
    *
    *  // className = class element
-   *  const el = create('element', {className: 'container', innerText: 'Text of the Element'})
+   *  const el = create('element', { className: 'container', innerText: 'Text of the Element' })
    *  //render -> <element class='container'>Text of the Element</element>
+   *
+   *  const elContainer = create('div', { className: 'container', innerText: 'Container' })
+   *  //render -> <div class='container'>Container</div>
    * ```
    */
   $create<T extends TagName>(
@@ -97,7 +100,7 @@ export class Dom implements IDOM {
    * @param {HTMLElement | undefined} father document.body
    * @example
    * ```js
-   *  import { $append } from 'useful-lib'
+   *  import { $append } from '@useful-lib/dom'
    *  // if appends multiple HTMLELements use a first argument is a array
    *  $append([childrenElements], fatherElement)
    *  // if not appends multiple HTMLElements
@@ -107,8 +110,8 @@ export class Dom implements IDOM {
    * ```
    */
   $append(children: Array<Node> | Node, father: HTMLElement | undefined = document.body) {
-    return children instanceof Array
-      ? children.map(ch => father.appendChild(ch))
+    return children instanceof Array ?
+        children.map(ch => father.appendChild(ch))
       : father.appendChild(children)
   }
 
@@ -122,7 +125,6 @@ export class Dom implements IDOM {
   }
 
   /**
-   *
    * add addEventLitener
    * @template [T=Element]
    * @param {T} element
@@ -139,7 +141,6 @@ export class Dom implements IDOM {
   }
 
   /**
-   *
    * remove removeEventLitener
    * @template [T=Element]
    * @param {T} element
@@ -154,27 +155,6 @@ export class Dom implements IDOM {
   ) {
     return element.removeEventListener(typeEvent, listener, options)
   }
-
-  /*
-   * Add event listener to the document
-   *
-   * @template [K=keyof EventMap]
-   * @param {K} event
-   * @param {(e: EventMap[K]) => void} handler
-
-  static on<K extends keyof EventMap>(event: K, handler: (e: EventMap[K]) => void): void {
-    document.addEventListener(event, handler)
-  }
-
-
-   * Add event listener to the document
-   *
-   * @template [K=keyof EventMap]
-   * @param {K} event
-   * @param {(e: EventMap[K]) => void} handler
-
-  static once<K extends keyof EventMap>(event: K, handler: (e: EventMap[K]) => void): void {
-    document.addEventListener(event, handler, { once: true })
-  }
-  */
 }
+
+export const instance = new Dom()

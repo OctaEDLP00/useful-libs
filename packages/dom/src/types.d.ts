@@ -1,36 +1,9 @@
-import type {
-  INPUT_TYPE,
-  KEYBOARD_EVENT_TYPE,
-  LOCALE_TYPE,
-  MOUSE_EVENT_TYPE,
-  REFERRER_POLICY,
-  REL_TYPE,
-  TARGET_TYPE,
-} from './consts.ts'
-
-export type TagName = keyof HTMLElementTagNameMap
 export type MouseEvt = (typeof MOUSE_EVENT_TYPE)[keyof typeof MOUSE_EVENT_TYPE]
 export type KeyboardEvt = (typeof KEYBOARD_EVENT_TYPE)[keyof typeof KEYBOARD_EVENT_TYPE]
 export type ReferrerPolicy = (typeof REFERRER_POLICY)[keyof typeof REFERRER_POLICY]
 export type InputType = (typeof INPUT_TYPE)[keyof typeof INPUT_TYPE]
 export type Target = (typeof TARGET_TYPE)[keyof typeof TARGET_TYPE]
 export type Rel = (typeof REL_TYPE)[keyof typeof REL_TYPE]
-export type Locale = (typeof LOCALE_TYPE)[keyof typeof LOCALE_TYPE]
-export type TruthyFalsy = 'Truthy' | 'Falsy'
-export type Args =
-  | number
-  | Function
-  | symbol
-  | string
-  | boolean
-  | undefined
-  | null
-  | Array<unknown>
-  | object
-  | bigint
-  | Map<string, unknown>
-  | Set<unknown>
-  | Date
 
 export type Event = MouseEvt | KeyboardEvt
 export type ON = 'on' | 'sentences'
@@ -38,22 +11,62 @@ export type OFF = 'off' | 'none'
 export type BooleanType = boolean | 'true' | 'false'
 export type Autocomplete = ON
 
-export interface Options {
-  localeString?: Locale
-  date?: Date
-}
-
-export type Attributes<T extends TagName> = Partial<HTMLElementTagNameMap[T]> & {
-  [key: string]: unknown
-}
-
 declare global {
-  interface NewDate extends Date {
-    localeDate(optionsOrLocaleString?: Options | Locale, date?: Date): Date
-    format(formatStr: string): string
+  const MOUSE_EVENT_TYPE: {
+    readonly CLICK: 'click'
+    readonly DBCLICK: 'dbclick'
+    readonly MOUSEUP: 'mouseup'
+    readonly MOUSEDOWN: 'mousedown'
   }
 
-  interface NewString extends String {}
+  const KEYBOARD_EVENT_TYPE: {
+    readonly KEYUP: 'keyup'
+    readonly KEYDOWN: 'keydown'
+    readonly KEYPRESS: 'keypress'
+  }
+
+  const INPUT_TYPE: {
+    readonly BUTTTON: 'button'
+    readonly CHECKBOX: 'checkbox'
+    readonly COLOR: 'color'
+    readonly DATE: 'date'
+    readonly DATETIME_LOCAL: 'datetime-local'
+    readonly EMAIL: 'email'
+    readonly FILE: 'file'
+    readonly HIDDEN: 'hidden'
+    readonly IMAGE: 'image'
+    readonly MONTH: 'month'
+    readonly NUMBER: 'number'
+    readonly PASSWORD: 'password'
+  }
+
+  const REFERRER_POLICY: {
+    readonly NO_REFERRER: 'no-referrer'
+    readonly NO_REFERRER_WHEN_DOWNGRADE: 'no-referrer-when-downgrade'
+    readonly ORIGIN_WHEN_CROSS_ORIGIN: 'origin-when-cross-origin'
+    readonly ORIGIN: 'origin'
+    readonly SAME_ORIGIN: 'same-origin'
+    readonly STRICT_ORIGIN_WHEN_CROSS_ORIGIN: 'strict-origin-when-cross-origin'
+    readonly STRICT_ORIGIN: 'strict-origin'
+    readonly UNSAFE_URL: 'unsafe-url'
+  }
+
+  const TARGET_TYPE: {
+    readonly _BLANK: '_blank'
+    readonly _SELF: '_self'
+    readonly _PARENT: '_parent'
+    readonly _TOP: '_top'
+  }
+
+  const REL_TYPE: {
+    NOOPENER: 'noopener'
+    NOREFERRER: 'noreferrer'
+    NOOPENERNOREFERRER: 'noopener noreferrer'
+  }
+  type TagName = keyof HTMLElementTagNameMap
+  type Attributes<T extends TagName> = Partial<HTMLElementTagNameMap[T]> & {
+    [key: string]: unknown
+  }
 }
 
 export declare class IDOM {

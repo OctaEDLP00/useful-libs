@@ -2,7 +2,11 @@
   "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
   "files": [
     "index.ts",
-    "types.d.ts"
+    "src/consts.ts",
+    "src/dom.ts",
+    "src/event.ts",
+    "src/types.d.ts",
+    "src/utility-types.d.ts"
   ],
   "homepage": "https://github.com/OctaEDLP00/useful-libs",
   "license": "MIT",
@@ -17,11 +21,12 @@
   "version": "0.0.1",
   "scripts": {
     "build": "tsup index.ts --format esm --dts --outDir ../../build/dom",
-    "test": "",
-		"lint": "",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "",
     "format": "",
-		"pack": "",
-		"publish": "",
-		"release": ""
+    "pack": "",
+    "publish": "",
+    "release": ""
   }
 }
