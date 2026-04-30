@@ -2,12 +2,13 @@
   "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
   "files": [
     "index.ts",
-    "index.d.ts",
-    "types.const.ts"
+    "src/types.d.ts",
+    "src/types.ts",
+    "src/neocolors.ts"
   ],
   "homepage": "https://github.com/OctaEDLP00/useful-libs",
   "license": "MIT",
-  "name": "@useful-libs/meocolors",
+  "name": "@useful-libs/neocolors",
   "repository": {
     "directory": "packages/neocolors",
     "type": "github",
@@ -18,7 +19,8 @@
   "version": "0.0.1",
   "scripts": {
     "build": "tsup index.ts --format esm --dts --outDir ../../build/neocolors",
-    "test": "",
+    "test": "vitest --config ./vitest.config.ts",
+    "coverage": "vitest run --coverage",
     "lint": "",
     "format": "",
     "pack": "",

@@ -1,7 +1,8 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-	test: {
-		includeSource: ['packages/**/test/*.test.ts']
-	}
+  test: {
+    setupFiles: ['tests/setup.ts'],
+  },
 })
