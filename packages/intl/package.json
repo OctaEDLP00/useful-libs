@@ -1,6 +1,11 @@
 {
   "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
-  "files": ["index.ts", "types.d.ts"],
+  "files": [
+    "index.ts",
+    "src/index.d.ts",
+    "src/const.ts",
+    "src/format.ts"
+  ],
   "homepage": "https://github.com/OctaEDLP00/useful-libs",
   "license": "MIT",
   "name": "@useful-libs/intl",
@@ -15,6 +20,7 @@
   "scripts": {
     "build": "tsup index.ts --format esm --dts --outDir ../../build/intl",
     "test": "vitest",
+    "coverage": "vitest run --coverage",
     "lint": "",
     "format": "",
     "pack": "",
