@@ -1,7 +1,7 @@
 {
-  "name": "vite-project",
+  "name": "csvx-example",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,9 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@useful-libs/dom": "workspace:0.0.1"
+    "@useful-libs/csvx": "workspace:0.0.1",
+    "highlight.js": "11.11.1"
   },
   "devDependencies": {
-    "vite": "7.0.4"
+    "typescript": "6.0.3",
+    "vite": "8.0.10"
   }
 }
