@@ -1,4 +1,4 @@
-import type { CursorPos, MagnifyingOptions, ReturnMagnifyingGlass } from './magnifying.js'
+import type { CursorPos, MagnifyingOptions, ReturnMagnifyingGlass } from './magnifying.d.js'
 
 /**
  * Apply magnifying glass effect to an image
@@ -77,10 +77,14 @@ function magnifyingGlass(
       $img.removeEventListener('touchmove', moveLens)
       $lens.remove()
     },
+    update: options => {},
   }
 }
 
-// Axuliary Function
+/**
+ * Axuliary Function
+ * @default { cursorX: 0; cursorY: 0 }
+ */
 function getCursorPos(e: MouseEvent | TouchEvent, img: HTMLImageElement): CursorPos {
   const { left, top } = img.getBoundingClientRect()
   const { scrollX, scrollY } = window

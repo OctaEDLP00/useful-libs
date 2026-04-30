@@ -1,8 +1,10 @@
 {
   "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
   "files": [
-    "index.ts",
-    "types.d.ts"
+    "src/component/magnifying-glass.ts",
+    "src/magnifying-glass.ts",
+    "src/magnifying.d.ts",
+    "index.ts"
   ],
   "homepage": "https://github.com/OctaEDLP00/useful-libs",
   "license": "MIT",
@@ -17,7 +19,8 @@
   "version": "0.0.1",
   "scripts": {
     "build": "tsup index.ts --format esm --dts --outDir ../../build/magnifying-glass",
-    "test": "",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
     "lint": "",
     "format": "",
     "pack": "",

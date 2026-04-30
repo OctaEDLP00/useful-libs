@@ -7,7 +7,8 @@ interface MagnifyingOptions {
 }
 
 interface ReturnMagnifyingGlass {
-  destroy: () => void
+  destroy(): void
+  update(options: Partial<MagnifyingOptions>): void
 }
 
 declare function magnifyingGlass(
@@ -15,4 +16,5 @@ declare function magnifyingGlass(
   options: MagnifyingOptions,
 ): ReturnMagnifyingGlass
 
-export { CursorPos, MagnifyingOptions, ReturnMagnifyingGlass }
+export default magnifyingGlass
+export type { CursorPos, MagnifyingOptions, ReturnMagnifyingGlass }
