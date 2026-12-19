@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/geo",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny geographic utilities (Haversine distance, bounding box, coordinate validation)",
   "keywords": ["geo", "haversine", "coordinates", "distance"],
   "type": "module",

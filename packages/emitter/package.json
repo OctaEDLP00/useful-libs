@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/emitter",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny typed event emitter (on/off/once/emit) with unsubscribe handles",
   "keywords": ["events", "emitter", "typed", "pubsub"],
   "type": "module",

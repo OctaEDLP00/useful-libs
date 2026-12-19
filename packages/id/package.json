@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/id",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "ID generators: sequential counters, crypto-random IDs, UUID v4/v7, monotonic ULIDs and ObjectIds",
   "keywords": ["id", "uuid", "ulid", "objectid", "identifier"],
   "type": "module",

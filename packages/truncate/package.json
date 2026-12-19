@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/truncate",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny utility to truncate strings with ellipsis, multibyte (emoji) aware",
   "keywords": ["truncate", "string", "ellipsis"],
   "type": "module",

@@ -10,10 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@useful-libs/sleep": "workspace:0.0.1",
-    "@useful-libs/memoize": "workspace:0.0.1",
-    "@useful-libs/throttle": "workspace:0.0.1",
-    "@useful-libs/deep-equal": "workspace:0.0.1",
+    "@useful-libs/sleep": "workspace:0.1.0",
+    "@useful-libs/memoize": "workspace:0.1.0",
+    "@useful-libs/throttle": "workspace:0.1.0",
+    "@useful-libs/deep-equal": "workspace:0.1.0",
     "shiki": "4.4.3"
   },
   "devDependencies": {

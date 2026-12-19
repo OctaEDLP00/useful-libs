@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/uri",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "URL parsing, building, and manipulation utilities",
   "keywords": ["url", "uri", "parsing", "manipulation"],
   "type": "module",

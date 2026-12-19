@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/mime",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny MIME type lookup by extension and extension by MIME type",
   "keywords": ["mime", "content-type", "lookup"],
   "type": "module",

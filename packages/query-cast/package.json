@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/query-cast",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Parse URL query parameters and cast them to native JavaScript types",
   "keywords": ["query", "url", "parsing", "cast"],
   "type": "module",

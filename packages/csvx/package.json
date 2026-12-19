@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/csvx",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "CSV parsing and serialization for browser and Node.js",
   "keywords": ["csv", "parser", "serializer"],
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/diff",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny object and line diffs with patch application",
   "keywords": ["diff", "patch", "objects"],
   "type": "module",
@@ -8,7 +8,7 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "dependencies": {
-    "@useful-libs/deep-equal": "workspace:0.0.1"
+    "@useful-libs/deep-equal": "workspace:0.1.0"
   },
   "exports": {
     ".": {

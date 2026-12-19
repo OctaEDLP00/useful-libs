@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/graph",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny directed graph with DFS/BFS traversal and Dijkstra shortest paths",
   "keywords": ["graph", "dfs", "bfs", "dijkstra", "algorithms"],
   "type": "module",

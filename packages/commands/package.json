@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/commands",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Fluent, chainable command-line builders for git, npm, pnpm, yarn, bun, docker and gh",
   "keywords": ["cli", "commands", "git", "npm", "docker", "fluent", "exec"],
   "type": "module",

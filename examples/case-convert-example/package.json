@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@useful-libs/case-convert": "workspace:0.0.1"
+    "@useful-libs/case-convert": "workspace:0.1.0"
   },
   "devDependencies": {
     "tsx": "4.23.13",

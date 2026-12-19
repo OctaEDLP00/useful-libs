@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/intl",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Internationalization formatting helpers (number, currency, date, relative time)",
   "keywords": ["intl", "i18n", "currency", "date"],
   "type": "module",

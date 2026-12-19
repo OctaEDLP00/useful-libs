@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/date",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Date formatting and manipulation utilities",
   "keywords": ["date", "formatting", "locale"],
   "type": "module",

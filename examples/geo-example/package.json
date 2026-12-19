@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@useful-libs/geo": "workspace:0.0.1"
+    "@useful-libs/geo": "workspace:0.1.0"
   },
   "devDependencies": {
     "tsx": "4.23.13",

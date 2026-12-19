@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/assert",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny assertion helpers with descriptive messages for tests and runtime checks",
   "keywords": ["assert", "assertion", "testing", "typescript"],
   "type": "module",

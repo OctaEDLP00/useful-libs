@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/sleep",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Promise-based delay utility with optional callback and timeout",
   "keywords": ["sleep", "delay", "timeout", "promise"],
   "type": "module",

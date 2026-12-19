@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/magnifying-glass",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Image magnifier for the DOM — magnifying-glass web component",
   "keywords": ["magnifying", "zoom", "image", "web-component"],
   "type": "module",

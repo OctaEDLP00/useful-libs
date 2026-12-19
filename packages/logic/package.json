@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/logic",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny boolean expression engine (AND/OR/NOT/XOR with variables and parser)",
   "keywords": ["logic", "boolean", "parser", "expressions"],
   "type": "module",

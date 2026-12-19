@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/codec",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Zero-dependency serialization, Base64/Base64URL, compression and URL-safe packing primitives",
   "keywords": ["codec", "base64", "base64url", "compression", "serialization", "typescript"],
   "type": "module",

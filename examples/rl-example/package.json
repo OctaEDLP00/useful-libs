@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@useful-libs/rl": "workspace:0.0.1"
+    "@useful-libs/rl": "workspace:0.1.0"
   },
   "devDependencies": {
     "tsx": "4.23.13",

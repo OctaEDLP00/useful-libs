@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/retry",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny retry helper with exponential backoff, jitter and per-attempt hooks",
   "keywords": ["retry", "backoff", "jitter", "async"],
   "type": "module",

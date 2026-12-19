@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/result",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny Rust-style Result (Ok/Err) type as an alternative to throws",
   "keywords": ["result", "monad", "error-handling", "ok-err"],
   "type": "module",

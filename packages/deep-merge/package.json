@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/deep-merge",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Deep merge of objects with immutable results",
   "keywords": ["deep-merge", "merge", "objects", "immutable"],
   "type": "module",

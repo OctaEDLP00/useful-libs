@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/color",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny color math: hex/RGB/HSL conversions and WCAG contrast",
   "keywords": ["color", "rgb", "hsl", "contrast", "wcag"],
   "type": "module",

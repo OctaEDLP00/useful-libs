@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/deep-equal",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Deep equality comparison for objects, arrays, and primitives",
   "keywords": ["deep-equal", "equality", "comparison"],
   "type": "module",

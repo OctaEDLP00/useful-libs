@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/throttle",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Throttle and debounce utilities for rate-limiting function calls",
   "keywords": ["throttle", "debounce", "rate-limit"],
   "type": "module",

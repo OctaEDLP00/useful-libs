@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/regex-builder",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny composable builder for readable regular expressions",
   "keywords": ["regex", "regexp", "builder"],
   "type": "module",

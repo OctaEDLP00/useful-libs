@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/permissions",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Typed, environment-safe queries, observers and capability checks for browser permissions and Web APIs",
   "keywords": ["permissions", "permissions-api", "browser", "capability", "typescript"],
   "type": "module",
