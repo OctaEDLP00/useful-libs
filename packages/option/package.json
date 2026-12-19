@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/option",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny Option/Maybe monad (Some/None) for nullable values",
   "keywords": ["option", "maybe", "monad", "nullable"],
   "type": "module",

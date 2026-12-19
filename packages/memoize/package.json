@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/memoize",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Memoization utility with TTL and max cache size",
   "keywords": ["memoize", "cache", "ttl"],
   "type": "module",
@@ -8,7 +8,7 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "dependencies": {
-    "@useful-libs/cache": "workspace:0.0.1"
+    "@useful-libs/cache": "workspace:0.1.0"
   },
   "exports": {
     ".": {

@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/types",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "TypeScript utility types: prettify, merge, dot-paths, branding, type filters and exclusive unions",
   "keywords": ["typescript", "types", "utility-types", "merge", "path"],
   "type": "module",

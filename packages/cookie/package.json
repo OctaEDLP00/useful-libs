@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/cookie",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny cookie parser and serializer (no signed cookies yet)",
   "keywords": ["cookie", "cookies", "http", "parser"],
   "type": "module",

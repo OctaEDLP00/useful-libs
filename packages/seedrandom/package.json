@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/seedrandom",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny deterministic PRNG factory from string or number seeds",
   "keywords": ["random", "prng", "seed", "deterministic"],
   "type": "module",

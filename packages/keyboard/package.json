@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/keyboard",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny keyboard shortcut utility with cross-platform Mod handling",
   "keywords": ["keyboard", "shortcuts", "hotkeys"],
   "type": "module",

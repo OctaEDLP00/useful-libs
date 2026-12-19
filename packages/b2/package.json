@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/b2",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Bytes formatting and parsing for browser and Node.js",
   "keywords": ["bytes", "formatting", "parsing"],
   "type": "module",

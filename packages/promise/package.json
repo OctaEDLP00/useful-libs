@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/promise",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny promise helpers: deferred, timeout with cleanup, isPromise guard",
   "keywords": ["promise", "deferred", "timeout", "async"],
   "type": "module",

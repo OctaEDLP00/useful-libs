@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/rl",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Readline prompt wrapper with colored output and validation",
   "keywords": ["readline", "cli", "prompts", "interactive"],
   "type": "module",

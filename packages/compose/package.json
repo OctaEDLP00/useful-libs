@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/compose",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny function composition utilities: data-first pipe, right-to-left compose and left-to-right flow",
   "keywords": ["compose", "pipe", "functional", "flow"],
   "type": "module",

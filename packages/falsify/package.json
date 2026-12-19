@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/falsify",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Rich falsy/truthy value classifier with type guards",
   "keywords": ["falsy", "truthy", "boolean", "coercion"],
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/mutex",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny async mutex with FIFO fairness, timeouts and runExclusive helper",
   "keywords": ["mutex", "lock", "async", "concurrency"],
   "type": "module",

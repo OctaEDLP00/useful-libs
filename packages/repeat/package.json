@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/repeat",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny repetitive task scheduler with backoff, jitter and run limits",
   "keywords": ["repeat", "scheduler", "interval", "backoff"],
   "type": "module",

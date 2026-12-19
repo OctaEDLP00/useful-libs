@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/http-status",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny HTTP status code enums and helpers (reason phrases, class checks)",
   "keywords": ["http", "status", "codes"],
   "type": "module",

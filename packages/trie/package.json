@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/trie",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny Trie (prefix tree) for autocomplete and prefix search",
   "keywords": ["trie", "autocomplete", "prefix", "search"],
   "type": "module",

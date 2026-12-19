@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/cache",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny Cache base class (TTL, max size) with LRUCache extending it",
   "keywords": ["cache", "lru", "ttl", "memoization"],
   "type": "module",

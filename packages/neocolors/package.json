@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/neocolors",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Terminal string coloring with chainable style API",
   "keywords": ["colors", "ansi", "terminal", "truecolor"],
   "type": "module",

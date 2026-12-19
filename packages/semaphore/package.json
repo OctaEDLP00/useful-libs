@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/semaphore",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny async semaphore with configurable capacity, timeouts and runExclusive helper",
   "keywords": ["semaphore", "concurrency", "async"],
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/fetch-retry",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny fetch wrapper with retries, backoff and status-based retry policy",
   "keywords": ["fetch", "retry", "backoff", "http"],
   "type": "module",
@@ -8,7 +8,7 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "dependencies": {
-    "@useful-libs/retry": "workspace:0.0.1"
+    "@useful-libs/retry": "workspace:0.1.0"
   },
   "exports": {
     ".": {

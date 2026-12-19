@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/case-convert",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny utilities to convert strings between camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE",
   "keywords": ["case", "camelcase", "snake-case", "kebab-case", "string"],
   "type": "module",

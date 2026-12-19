@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/hash",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny hashing helpers (SHA-1/256/384/512 hex digests) on Web Crypto API",
   "keywords": ["hash", "sha", "crypto", "digest"],
   "type": "module",

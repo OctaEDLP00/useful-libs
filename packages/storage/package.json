@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/storage",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Type-safe storage with adapters, serializers, versions and migrations",
   "keywords": ["storage", "localstorage", "indexeddb", "validation", "zod"],
   "type": "module",

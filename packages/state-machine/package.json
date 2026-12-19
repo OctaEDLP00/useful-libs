@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/state-machine",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny finite state machine with predictable transitions and inferred types",
   "keywords": ["state-machine", "fsm", "states", "transitions"],
   "type": "module",

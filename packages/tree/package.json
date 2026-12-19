@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/tree",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny generic tree utilities: navigation, traversal, search and transformation",
   "keywords": ["tree", "hierarchy", "traversal"],
   "type": "module",

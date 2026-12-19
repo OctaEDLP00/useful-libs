@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/morph",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Utility library for HTML/JSON, YAML/JSON, flatten/unflatten, JSON Schema/TS/Zod, media encode/decode, and cron schedule conversions.",
   "keywords": ["html", "yaml", "json-schema", "convert"],
   "type": "module",

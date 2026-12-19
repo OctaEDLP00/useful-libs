@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/slugify",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny utility to generate URL-friendly slugs from strings (accents, case, separators)",
   "keywords": ["slug", "slugify", "url", "string"],
   "type": "module",

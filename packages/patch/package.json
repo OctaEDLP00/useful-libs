@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/patch",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny JSON Patch (RFC 6902) and JSON Merge Patch (RFC 7386) implementation",
   "keywords": ["json-patch", "rfc6902", "merge-patch"],
   "type": "module",
@@ -8,7 +8,7 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "dependencies": {
-    "@useful-libs/deep-equal": "workspace:0.0.1"
+    "@useful-libs/deep-equal": "workspace:0.1.0"
   },
   "exports": {
     ".": {

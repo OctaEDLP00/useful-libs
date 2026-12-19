@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/logger",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Structured console logger with severity levels and profiling",
   "keywords": ["logger", "logging", "console"],
   "type": "module",

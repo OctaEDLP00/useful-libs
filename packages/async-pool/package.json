@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/async-pool",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tiny p-limit style concurrency limiter for async tasks",
   "keywords": ["async", "concurrency", "p-limit", "promise"],
   "type": "module",

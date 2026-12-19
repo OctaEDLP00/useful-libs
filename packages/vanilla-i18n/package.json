@@ -1,6 +1,6 @@
 {
   "name": "@useful-libs/vanilla-i18n",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Lightweight vanilla JS internationalization (i18n) with template interpolation",
   "keywords": ["i18n", "internationalization", "translation", "vanilla"],
   "type": "module",

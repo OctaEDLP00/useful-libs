@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@useful-libs/magnifying-glass": "workspace:0.0.1",
+    "@useful-libs/magnifying-glass": "workspace:0.1.0",
     "shiki": "4.4.3"
   },
   "devDependencies": {
