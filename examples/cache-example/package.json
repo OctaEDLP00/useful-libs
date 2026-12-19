@@ -1,0 +1,17 @@
+{
+  "name": "cache-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "example": "tsx src/example.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@useful-libs/cache": "workspace:0.0.1"
+  },
+  "devDependencies": {
+    "tsx": "4.23.13",
+    "typescript": "6.0.3"
+  }
+}

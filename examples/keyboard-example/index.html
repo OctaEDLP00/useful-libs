@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>keyboard-example</title>
+  </head>
+  <body>
+    <main id="app">
+      <h1>keyboard-example</h1>
+      <p>
+        Shortcuts registered with <code>@useful-libs/keyboard</code>. <code>Mod</code> resolves to
+        <strong id="mod-key">Ctrl</strong> on this platform.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Shortcut</th>
+            <th>Action</th>
+            <th>Fired</th>
+          </tr>
+        </thead>
+        <tbody id="shortcuts"></tbody>
+      </table>
+
+      <p class="hint">Last key: <code id="last-key">none</code></p>
+
+      <section>
+        <h2>Log</h2>
+        <button
+          id="remove-f2"
+          type="button"
+        >
+          Remove F2 handler
+        </button>
+        <button
+          id="reset"
+          type="button"
+        >
+          Reset log
+        </button>
+        <pre id="log"></pre>
+      </section>
+    </main>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

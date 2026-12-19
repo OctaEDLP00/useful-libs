@@ -1,73 +1,121 @@
-import type { Locale, CurrencyCode } from './index.d.js'
+import type {
+  FormatCurrencyProps,
+  FormatDateProps,
+  FormatListProps,
+  FormatRelativeTimeProps,
+  FormatDurationProps,
+  DurationFormatOptions,
+  DurationFormatUnit,
+  Locale,
+} from './types.js'
 
-type PropsBase<Options> = {
-  locales: Locale
-  options: Options
+/** Default locale used when none is provided or the tag is invalid. */
+const DEFAULT_LOCALE = 'en-US'
+
+/**
+ * Constructor shape of {@link Intl.DurationFormat}, declared locally so the
+ * package compiles on libs that don't ship the type yet.
+ */
+type IntlDurationFormatConstructor = new (
+  locales?: string | Array<string>,
+  options?: DurationFormatOptions,
+) => { format(duration: Partial<Record<DurationFormatUnit, number>>): string }
+
+const IntlDurationFormat = (
+  Intl as unknown as {
+    DurationFormat?: IntlDurationFormatConstructor
+  }
+).DurationFormat
+
+/**
+ * Canonicalize a locale tag, falling back to {@link DEFAULT_LOCALE} for empty/invalid tags.
+ * @param locales - BCP 47 locale tag to validate.
+ * @returns The canonical locale tag, or `'en-US'` when invalid.
+ */
+const safeLocales = (locales: Locale): Locale => {
+  if (typeof locales !== 'string' || locales.trim() === '') return DEFAULT_LOCALE
+  try {
+    const canonical = Intl.getCanonicalLocales(locales)
+    return canonical[0] as Locale
+  } catch {
+    return DEFAULT_LOCALE
+  }
 }
 
 /**
- * Makes specific keys of a type optional.
- * @template T The base interface or type.
- * @template K The keys of T to make optional.
+ * Format a number as currency via `Intl.NumberFormat`.
+ * @param props - {@link FormatCurrencyProps} (`value`, `currency`, optional `locales` defaulting to `'en-US'`, and `options`).
+ * @returns The formatted currency string.
+ * @example
+ * ```ts
+ * formatCurrency({ value: 1234.56, currency: 'USD' }) // => '$1,234.56'
+ * ```
  */
-type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>
-
-type Props<Options, Keys extends keyof PropsBase<Options> = never> = Optional<
-  PropsBase<Options>,
-  Keys
->
-
-export interface FormatDateProps extends Props<Intl.DateTimeFormatOptions, 'locales' | 'options'> {
-  value: Date
-}
-
-export interface FormatCurrencyProps extends Props<
-  Omit<Intl.NumberFormatOptions, 'currency' | 'style'>,
-  'locales' | 'options'
-> {
-  value: number
-  currency: CurrencyCode
-}
-
-export interface FormatListProps extends Props<Intl.ListFormatOptions, 'locales' | 'options'> {
-  list: Iterable<string>
-}
-
-export interface FormatRelativeTimeProps extends Props<
-  Intl.RelativeTimeFormatOptions,
-  'locales' | 'options'
-> {
-  value: number
-  unit: Intl.RelativeTimeFormatUnit
-}
-
-export interface FormatDurationProps extends Props<
-  Intl.DurationFormatOptions,
-  'locales' | 'options'
-> {
-  duration: Partial<Record<Intl.DurationFormatUnit, number>>
-}
-
 const formatCurrency = ({
   value,
   locales = 'en-US',
   currency = 'USD',
   options,
-}: FormatCurrencyProps) =>
-  new Intl.NumberFormat(locales, { currency, style: 'currency', ...options }).format(value)
+}: FormatCurrencyProps) => {
+  locales = safeLocales(locales)
+  return new Intl.NumberFormat(locales, { currency, style: 'currency', ...options }).format(value)
+}
 
-const formatDate = ({ locales = 'en-US', value, options }: FormatDateProps) =>
-  new Intl.DateTimeFormat(locales, options).format(value)
+/**
+ * Format a date via `Intl.DateTimeFormat`.
+ * @param props - {@link FormatDateProps} (`value` as `Date`, optional `locales` defaulting to `'en-US'`, and `options`).
+ * @returns The formatted date string.
+ * @example
+ * ```ts
+ * formatDate({ value: new Date('2024-01-15'), locales: 'en-US', options: { dateStyle: 'long' } })
+ * ```
+ */
+const formatDate = ({ locales = 'en-US', value, options }: FormatDateProps) => {
+  locales = safeLocales(locales)
+  return new Intl.DateTimeFormat(locales, options).format(value)
+}
 
-const formatList = ({ locales = 'en-US', list, options }: FormatListProps) =>
-  new Intl.ListFormat(locales, options).format(list)
+/**
+ * Join a list of strings via `Intl.ListFormat`.
+ * @param props - {@link FormatListProps} (`list`, optional `locales` defaulting to `'en-US'`, and `options`).
+ * @returns The joined list string.
+ */
+const formatList = ({ locales = 'en-US', list, options }: FormatListProps) => {
+  locales = safeLocales(locales)
+  return new Intl.ListFormat(locales, options).format(list)
+}
 
-const formatRelativeTime = ({ locales = 'en-US', options, value, unit }: FormatRelativeTimeProps) =>
-  new Intl.RelativeTimeFormat(locales, options).format(value, unit)
+/**
+ * Format a relative time value via `Intl.RelativeTimeFormat`.
+ * @param props - {@link FormatRelativeTimeProps} (`value`, `unit`, optional `locales` defaulting to `'en-US'`, and `options`).
+ * @returns The formatted relative-time string.
+ */
+const formatRelativeTime = ({
+  locales = 'en-US',
+  options,
+  value,
+  unit,
+}: FormatRelativeTimeProps) => {
+  locales = safeLocales(locales)
+  return new Intl.RelativeTimeFormat(locales, options).format(value, unit)
+}
 
-const formatDuration = ({ locales = 'en-US', options, duration }: FormatDurationProps) =>
-  new Intl.DurationFormat(locales, options).format(duration)
+/**
+ * Format a duration via `Intl.DurationFormat`; throws when the runtime lacks it.
+ * @param props - {@link FormatDurationProps} (`duration`, optional `locales` defaulting to `'en-US'`, and `options`).
+ * @returns The formatted duration string.
+ */
+const formatDuration = ({ locales = 'en-US', duration, options }: FormatDurationProps) => {
+  locales = safeLocales(locales)
+  if (typeof IntlDurationFormat !== 'function') {
+    throw new Error('Intl.DurationFormat is not supported in this runtime')
+  }
+  return new IntlDurationFormat(locales, options).format(duration)
+}
 
+/**
+ * Grouped formatter functions (`formatCurrency`, `formatDate`, `formatList`, `formatRelativeTime`, `formatDuration`).
+ */
 const formatters = {
   formatCurrency,
   formatDate,
@@ -77,11 +125,3 @@ const formatters = {
 }
 
 export { formatCurrency, formatDate, formatList, formatRelativeTime, formatDuration, formatters }
-export default {
-  formatCurrency,
-  formatDate,
-  formatList,
-  formatRelativeTime,
-  formatDuration,
-  formatters,
-}

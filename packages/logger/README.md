@@ -1,173 +1,79 @@
-<details>
-<summary>Quick navigation 🧭</summary>
+# @useful-libs/logger
 
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [API](#api)
-  - [Logger class](#logger-class)
-  - [PREFIXES & createPrefix](#prefixes--createprefix)
-- [Types](#types)
-- [Examples](#examples)
-- [Notes & recommendations](#notes--recommendations)
-- [Contributing](#contributing)
-- [License](#license)
+Structured console logger with styled prefixes for Node.js.
 
-</details>
+## Install
 
-# logger 📝
-
-A small, zero-dependency console logger utility that emits messages prefixed with styled labels. Designed for Node.js; it leverages `util.styleText` for colored prefixes. Exposes a singleton-style `Logger` class, a `PREFIXES` constant map and a `createPrefix` helper.
-
-<a id="installation"></a>
-## 📦 Installation
-
-```useful-libs/packages/logger/src/logger.ts#L1-40
-# npm
+```bash
 npm install @useful-libs/logger
-
-# pnpm
 pnpm add @useful-libs/logger
 ```
 
-> [!NOTE]
-> This package is intended for Node.js environments because it uses `node:util`'s `styleText`. Adaptions are required for browser usage (e.g., remove styling or use CSS).
+## Usage
 
-<a id="quick-start"></a>
-## 🚀 Quick start
-
-```useful-libs/packages/logger/src/logger.ts#L1-40
+```ts
 import { Logger } from '@useful-libs/logger'
 
 const logger = Logger.getInstance()
-logger.log('Hello, world!')
 logger.info('Server started on port', 3000)
-logger.error(new Error('boom'))
+logger.warn('Cache size high')
+logger.error('Connection failed', new Error('timeout'))
+
+// Disable / re-enable output
+logger.off()
+logger.on()
+
+// Or via the setter
+logger.toggleLogging = false
 ```
 
-<a id="api"></a>
-## 📚 API
+Use underscore variants to pick a different prefix for a single call (first argument is the prefix key):
 
-Public exports:
-- `Logger` — the main class (singleton access pattern via `Logger.getInstance()`).
-- `createPrefix(label, color, bracketColor?)` — helper to produce styled prefixes.
-- `PREFIXES` — const map with prebuilt styled prefixes.
-
-<a id="logger-class"></a>
-### Logger class
-
-High-level contract and notable methods (the class mirrors many Console methods and adds prefixed output):
-
-- `static getInstance(): Logger` — returns the singleton `Logger` instance.
-- `log(...args: unknown[]): void`
-- `_log(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void` — variant allowing a custom prefix key.
-- `info(...args: unknown[]): void`
-- `_info(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void`
-- `warn(...args: unknown[]): void`
-- `_warn(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void`
-- `error(...args: unknown[]): void`
-- `_error(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void`
-- `debug(...args: unknown[]): void`
-- `_debug(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void`
-- `trace(...args: unknown[]): void`
-- ...and many more console-like helpers: `clear`, `count`, `countReset`, `group`, `groupEnd`, `time`, `timeEnd`, `timeLog`, `timeStamp`, `profile`, `profileEnd`, `dir`.
-
-Control:
-- `Logger.getInstance().toggleLogging = false` — set to `false` to mute logging (setter property `toggleLogging`).
-
-Internals:
-- Uses a centralized `printMessage(method, prefix, args)` to dispatch to `console[method]` and the styled prefix from `PREFIXES`.
-
-<a id="prefixes--createprefix"></a>
-### PREFIXES & createPrefix
-
-`PREFIXES` is a map of named, styled labels (e.g. `LOG`, `INFO`, `ERROR`) produced by `createPrefix`. `createPrefix(label, color, bracketColor?)` builds a string that combines bracket characters and a colored label using `styleText`.
-
-Example of `PREFIXES` keys:
-- `log`, `debug`, `info`, `warn`, `error`, `trace`, `clear`, `count`, `countReset`, `group`, `groupEnd`, `time`, `timeEnd`, `timeLog`, `timeStamp`, `profile`, `profileEnd`, `dir`.
-
-<a id="types"></a>
-## 🧾 Types
-
-Key inferred type signatures (readers can check `src/logger.ts` for exact code):
-
-```useful-libs/packages/logger/src/logger.ts#L1-220
-class Logger {
-  private static instance: Logger | null
-  private enableLogging: boolean
-  static getInstance(): Logger
-  log(...args: unknown[]): void
-  _log(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void
-  // ... other console-like methods
-  set toggleLogging(enable: boolean) // setter to enable/disable logging
-}
+```ts
+logger._info('debug', 'This uses the DEBUG prefix style but the info console method')
+logger._log('warn', 'A log-method message with the WARN prefix')
 ```
 
-`PREFIXES` is `as const` — its keys are usable as the `prefix` parameter in underscore-prefixed methods (e.g. `_log('error', 'message')`).
+Custom prefixes:
 
-<a id="examples"></a>
-## ✨ Examples
-
-Basic usage:
-
-```useful-libs/packages/logger/src/logger.ts#L1-80
-import { Logger } from '@useful-libs/logger'
-const logger = Logger.getInstance()
-
-logger.log('Application started')
-logger.info('Listening on', 8080)
-logger.warn('Cache almost full')
-logger.error('Failed to connect to DB', { code: 'ECONNREFUSED' })
-```
-
-Using a different prefix from `PREFIXES`:
-
-```useful-libs/packages/logger/src/logger.ts#L1-80
-// Use underscore variant to select an alternate prefix (keys in PREFIXES)
-logger._info('debug', 'This will use the PREFIXES.debug prefix and console.log behavior')
-```
-
-Toggle logging (mute/unmute):
-
-```useful-libs/packages/logger/src/logger.ts#L1-120
-const log = Logger.getInstance()
-log.toggleLogging = false  // mute
-log.toggleLogging = true   // unmute
-```
-
-Programmatic prefix creation:
-
-```useful-libs/packages/logger/src/logger.ts#L1-40
+```ts
 import { createPrefix, PREFIXES } from '@useful-libs/logger'
-const myPrefix = createPrefix('MYAPP', 'magenta', 'gray')
-console.log(myPrefix, 'custom message')
+
+const myPrefix = createPrefix('MYAPP', 'magenta')
+console.log(myPrefix, 'hello')
 ```
 
-<a id="notes--recommendations"></a>
-## ⚠️ Notes & recommendations
+## API
 
-> [!NOTE]
-> This module uses `node:util`'s `styleText` to create colored strings. That API and behavior are Node-specific. If you intend to use this library in browser contexts, you'll need to replace or polyfill styling behavior.
+| Export | Signature | Description |
+|---|---|---|
+| `Logger.getInstance()` | `getInstance(): Logger` | Singleton accessor |
+| `logger.log` | `log(...args: unknown[]): void` | `console.log` with the `LOG` prefix |
+| `logger.debug` | `debug(...args: unknown[]): void` | `console.debug` with the `DEBUG` prefix |
+| `logger.info` | `info(...args: unknown[]): void` | `console.info` with the `INFO` prefix |
+| `logger.warn` | `warn(...args: unknown[]): void` | `console.warn` with the `WARN` prefix |
+| `logger.error` | `error(...args: unknown[]): void` | `console.error` with the `ERROR` prefix |
+| `logger.trace` | `trace(...args: unknown[]): void` | `console.trace` with the `TRACE` prefix |
+| `logger.clear` | `clear(...args: unknown[]): void` | `console.clear` with the `CLEAR` prefix |
+| `logger.count` | `count(...args: unknown[]): void` | `console.count` with the `COUNT` prefix |
+| `logger.countReset` | `countReset(...args: unknown[]): void` | `console.countReset` with the `COUNT_RESET` prefix |
+| `logger.group` | `group(...args: unknown[]): void` | `console.group` with the `GROUP` prefix |
+| `logger.groupEnd` | `groupEnd(...args: unknown[]): void` | `console.groupEnd` with the `GROUP_END` prefix |
+| `logger.time` | `time(...args: unknown[]): void` | `console.time` with the `TIME` prefix |
+| `logger.timeEnd` | `timeEnd(...args: unknown[]): void` | `console.timeEnd` with the `TIME_END` prefix |
+| `logger.timeLog` | `timeLog(...args: unknown[]): void` | `console.timeLog` with the `TIME_LOG` prefix |
+| `logger.timeStamp` | `timeStamp(...args: unknown[]): void` | `console.timeStamp` with the `TIME_STAMP` prefix |
+| `logger.profile` | `profile(...args: unknown[]): void` | `console.profile` with the `PROFILE` prefix |
+| `logger.profileEnd` | `profileEnd(...args: unknown[]): void` | `console.profileEnd` with the `PROFILE_END` prefix |
+| `logger.dir` | `dir(...args: unknown[]): void` | `console.dir` with the `DIR` prefix |
+| `logger._log` etc. | `_<level>(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void` | Same console method as `<level>`, but with the given prefix key (defaults to the level's own prefix). Available for every level above: `_log`, `_debug`, `_info`, `_warn`, `_error`, `_trace`, `_clear`, `_count`, `_countReset`, `_group`, `_groupEnd`, `_time`, `_timeEnd`, `_timeLog`, `_timeStamp`, `_profile`, `_profileEnd`, `_dir` |
+| `logger.on` / `logger.off` | `on(): void` / `off(): void` | Enable / disable output |
+| `logger.toggleLogging` | `set toggleLogging(enable: boolean)` | Setter alias for `on()` / `off()` |
+| `createPrefix` | `createPrefix(label: string, color: Colors, bracketColor?: Colors): string` | Build a styled `[LABEL]` prefix with `node:util` `styleText` colors |
+| `PREFIXES` | `Record<'log' \| 'debug' \| 'info' \| 'warn' \| 'error' \| 'trace' \| 'clear' \| 'count' \| 'countReset' \| 'group' \| 'groupEnd' \| 'time' \| 'timeEnd' \| 'timeLog' \| 'timeStamp' \| 'profile' \| 'profileEnd' \| 'dir', string>` | Pre-styled prefix strings |
 
-> [!TIP]
-> Use the underscore-prefixed variants (e.g. `_log`, `_warn`) if you need to select a different visual prefix for a message. Provide one of the keys of `PREFIXES` as the first argument.
+The default export is `{ Logger, createPrefix, PREFIXES }`.
 
-> [!CAUTION]
-> The `Logger` class uses a singleton pattern. If your environment spawns multiple isolated contexts (workers, child processes), obtain a logger instance per context rather than expecting cross-context singletons to share state.
-
-> [!WARNING]
-> Avoid logging extremely large objects directly; prefer serializing or summarizing to prevent performance and readability issues in the console.
-
-Performance
-- The approach is optimized for clarity and developer experience; the cost of `styleText` is minimal for interactive logging. For extremely hot logging paths consider batching or lightweight string prefixes.
-
-<a id="contributing"></a>
-## 🤝 Contributing
-
-- Fork the repository and open a pull request with small, focused changes.
-- Add unit tests for behavioral changes.
-- Update README when public API or prefix keys change.
-
-<a id="license"></a>
-## 📄 License
+## License
 
 MIT

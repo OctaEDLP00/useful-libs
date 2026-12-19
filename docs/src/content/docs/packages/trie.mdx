@@ -1,0 +1,45 @@
+---
+title: "@useful-libs/trie"
+description: "Tiny Trie (prefix tree) for exact lookup and autocomplete. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny Trie (prefix tree) for exact lookup and autocomplete. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/trie" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/trie" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { Trie } from '@useful-libs/trie'
+
+const trie = new Trie()
+trie.insert('apple')
+trie.has('app') // false
+trie.startsWith('app') // ['apple']
+```
+
+## 📚 API Reference
+
+| Member | Signature | Description |
+|---|---|---|
+| `insert` | `(word: string) => void` | Stores a word (no-op when present). |
+| `has` | `(word: string) => boolean` | Exact lookup. |
+| `delete` | `(word: string) => boolean` | Removes a word, pruning orphaned nodes. |
+| `startsWith` | `(prefix: string, limit?: number) => string[]` | Matching words, sorted alphabetically. |
+| `size` | `number` | Stored word count. |
+| `clear` | `() => void` | Removes all words. |
+
+Matching is exact and case-sensitive; text iterates by code points (emoji-safe).

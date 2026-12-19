@@ -1,0 +1,38 @@
+---
+title: "@useful-libs/mime"
+description: "Tiny MIME type lookup by extension and extension by MIME type. Zero dependencies, no Node APIs."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny MIME type lookup by extension and extension by MIME type. Zero dependencies, no Node APIs.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/mime" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/mime" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { lookup, extension } from '@useful-libs/mime'
+
+lookup('photo.JPG') // 'image/jpeg'
+lookup('/tmp/a/data.pdf') // 'application/pdf'
+extension('text/html; charset=utf-8') // 'html'
+```
+
+## 📚 API Reference
+
+| Export | Signature | Description |
+|---|---|---|
+| `lookup` | `(path: string) => string \| undefined` | MIME type for an extension, filename or path (case-insensitive, last extension wins). |
+| `extension` | `(mimeType: string) => string \| undefined` | Preferred extension for a MIME type (parameters ignored, first match wins). |

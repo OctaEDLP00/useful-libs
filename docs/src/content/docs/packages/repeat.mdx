@@ -1,0 +1,53 @@
+---
+title: "@useful-libs/repeat"
+description: "Tiny repetitive task scheduler with backoff, jitter and run limits. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny repetitive task scheduler with backoff, jitter and run limits. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/repeat" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/repeat" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { repeat } from '@useful-libs/repeat'
+
+const handle = repeat(() => poll(), { interval: 5_000, maxRuns: 10 })
+await handle.done
+handle.stop() // cancel early
+```
+
+## 📚 API Reference
+
+### `repeat(fn: (run: number) => void | Promise<void>, options?: RepeatOptions): RepeatHandle` ⏰
+
+First run is scheduled on the next tick (the handle is already available inside run 1). Each wait is `interval` after a success, or `interval * backoff^(consecutiveFailures - 1)` after failures (randomized within `[0, wait]` with `jitter`). The failure streak resets on success. Failures never stop the loop — observe them with `onError` (must not throw).
+
+| Member | Signature | Description |
+|---|---|---|
+| `stop` | `() => void` | Cancels the pending wait; the loop exits. |
+| `done` | `Promise<void>` | Resolves once the loop exits. |
+| `runs` | `number` | Runs started so far. |
+
+### `RepeatOptions` ⚙️
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `interval` | `number` | `1000` | Base wait in ms between runs. |
+| `backoff` | `number` | `1` | Multiplier per consecutive failure. |
+| `jitter` | `boolean` | `false` | Randomize each wait within `[0, computed]`. |
+| `maxRuns` | `number` | `Infinity` | Stop after this many runs. |
+| `onError` | `(error, run) => void` | — | Called on failure; the loop continues. |

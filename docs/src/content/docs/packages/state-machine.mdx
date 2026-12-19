@@ -1,0 +1,53 @@
+---
+title: "@useful-libs/state-machine"
+description: "Tiny finite state machine with predictable transitions and inferred literal types. States, events and guards-free transitions only \u2014 deliberately not a framework. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny finite state machine with predictable transitions and inferred literal types. States, events and guards-free transitions only — deliberately not a framework. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/state-machine" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/state-machine" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { createMachine } from '@useful-libs/state-machine'
+
+const m = createMachine({
+  initial: 'idle',
+  states: {
+    idle: { on: { START: 'loading' } },
+    loading: { on: { SUCCESS: 'success', ERROR: 'error' } },
+    success: {},
+    error: {},
+  },
+})
+
+m.send('START') // true
+m.state // 'loading'
+m.reset() // back to 'idle'
+```
+
+States and events infer as string-literal unions; unknown initial states and transition targets throw at creation.
+
+## 📚 API Reference
+
+| Export | Signature | Description |
+|---|---|---|
+| `createMachine` | `<S, E>(config: MachineConfig<S, E>) => Machine<S, E>` | Validates and builds the machine. |
+| `state` | `S` (readonly) | Current state. |
+| `send` | `(event: E) => boolean` | Transitions when defined; `false` leaves state untouched. |
+| `reset` | `() => void` | Returns to the initial state. |
+| `MachineConfig` / `StateConfig` / `Machine` | types | `{ initial, states }`, `{ on? }`, live handle. |

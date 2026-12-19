@@ -1,34 +1,48 @@
 {
-  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
-  "files": [
-    "src/browser/BrowserCSVReader.ts",
-    "src/core/CSVParser.ts",
-    "src/core/CSVSerializer.ts",
-    "src/core/CSVTable.ts",
-    "src/core/types.d.ts",
-    "src/node/NodeCSVReader.ts",
-    "index.ts"
-  ],
-  "homepage": "https://github.com/OctaEDLP00/useful-libs",
-  "license": "MIT",
   "name": "@useful-libs/csvx",
-  "repository": {
-    "directory": "packages/csvx",
-    "type": "github",
-    "url": "https://github.com/OctaEDLP00/useful-libs"
-  },
-  "type": "module",
-  "types": "./src/index.ts",
-  "main": "./src/index.ts",
   "version": "0.0.1",
+  "description": "CSV parsing and serialization for browser and Node.js",
+  "keywords": ["csv", "parser", "serializer"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./node": {
+      "types": "./node.d.ts",
+      "import": "./node.js",
+      "default": "./node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "node.js",
+    "node.d.ts",
+    "parseAsync-*.d.ts",
+    "src/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "tsup index.ts --format esm --dts --outDir ../../build/csvx",
+    "build": "tsdown",
     "test": "vitest",
     "coverage": "vitest run --coverage",
-    "lint": "",
-    "format": "",
-    "pack": "",
-    "publish": "",
-    "release": ""
-  }
+    "prepack": "node ../../scripts/stage-publish.js",
+    "postpack": "node ../../scripts/stage-publish.js clean"
+  },
+  "license": "MIT",
+  "repository": {
+    "directory": "packages/csvx",
+    "type": "git",
+    "url": "https://github.com/OctaEDLP00/useful-libs.git"
+  },
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "homepage": "https://github.com/OctaEDLP00/useful-libs"
 }

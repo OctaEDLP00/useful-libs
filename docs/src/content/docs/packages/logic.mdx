@@ -1,0 +1,40 @@
+---
+title: "@useful-libs/logic"
+description: "Tiny boolean expression engine: tokenizer, parser and evaluator for `AND`/`OR`/`NOT`/`XOR` with variables. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny boolean expression engine: tokenizer, parser and evaluator for `AND`/`OR`/`NOT`/`XOR` with variables. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/logic" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/logic" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { evaluate, parse } from '@useful-libs/logic'
+
+evaluate('a AND (b OR NOT c)', { a: true, b: false, c: false }) // true
+parse('a AND b') // { type: 'and', left: ..., right: ... }
+```
+
+Operators (case-insensitive keywords plus `&&`/`||`/`!`/`^` aliases), precedence `NOT > AND/NAND > XOR/XNOR > OR/NOR`, parentheses. Unknown variables and malformed input throw.
+
+## 📚 API Reference
+
+| Export | Signature | Description |
+|---|---|---|
+| `evaluate` | `(expression: string, vars?: LogicVars) => boolean` | Parses and evaluates (`{}` by default). |
+| `parse` | `(expression: string) => LogicNode` | AST: `literal` / `variable` / `not` / `and` / `or` / `xor` / `nand` / `nor` / `xnor`. |
+| `LogicNode` / `LogicVars` | types | AST union (`LiteralNode`, `VariableNode`, `NotNode`, `BinaryNode`) and `Record<string, boolean>`. |

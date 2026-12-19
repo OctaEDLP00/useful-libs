@@ -1,0 +1,69 @@
+---
+title: Useful Libs
+description: A monorepo of focused, lightweight JavaScript / TypeScript utility packages.
+template: splash
+hero:
+  tagline: Focused, lightweight utilities — one concern per package, well-typed APIs, zero or minimal dependencies.
+  actions:
+    - text: Getting Started
+      link: /useful-libs/guides/getting-started/
+      icon: right-arrow
+    - text: Browse packages
+      link: /useful-libs/packages/assert/
+      icon: open-book
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components'
+
+## Packages
+
+<CardGrid stagger>
+  <Card
+    title='Data & text'
+    icon='document'
+  >
+    CSV (`csvx`), dates (`date`), i18n (`vanilla-i18n`) internazionalization helpers (`intl`), URLs
+    (`uri`, `query-cast`), strings (`slugify`, `truncate`, `case-convert`), YAML/HTML/JSON
+    transforms (`morph`).
+  </Card>
+  <Card
+    title='Async & caching'
+    icon='rocket'
+  >
+    Delays (`sleep`), throttling (`throttle`), memoization (`memoize`), retries (`retry`,
+    `fetch-retry`), queues (`queue`, `async-pool`), promises (`promise`), scheduling (`repeat`).
+  </Card>
+  <Card
+    title='Functional & types'
+    icon='puzzle'
+  >
+    Composition (`compose`), `Result`/`Option` monads (`result`, `option`), assertions (`assert`),
+    deep equality/merge/diff/patch (`deep-equal`, `deep-merge`, `diff`, `patch`), utility types
+    (`types`).
+  </Card>
+  <Card
+    title='CLI & terminal'
+    icon='seti:powershell'
+  >
+    CLI command builder (`rl`), ANSI colors (`neocolors`), chainable command-line builders
+    (`commands`), keyboard shortcuts (`keyboard`).
+  </Card>
+  <Card
+    title='State & structures'
+    icon='setting'
+  >
+    Caches (`cache`), storage with validation (`storage`), state machines (`state-machine`), graphs
+    (`graph`), trees (`tree`), tries (`trie`).
+  </Card>
+  <Card
+    title='Media & misc'
+    icon='star'
+  >
+    Image magnifier (`magnifying-glass`), color math (`color`), geo (`geo`), hashing (`hash`), MIME
+    lookup (`mime`), HTTP statuses (`http-status`), PRNG (`seedrandom`), ID generators (`id`),
+    logic (`logic`), regex (`regex-builder`), cookies (`cookie`), randomness-free DOM helpers
+    (`dom`), falsy checks (`falsify`), logging (`logger`), mutexes (`mutex`, `semaphore`), byte
+    formatting (`b2`).
+  </Card>
+</CardGrid>

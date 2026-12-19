@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>date-example</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Date Example</h1>
+      <p>
+        Format dates with <code>@useful-libs/date</code>, highlighted with Shiki
+        <code>codeToHtml</code>.
+      </p>
+      <p id="stats"></p>
+
+      <section class="panel">
+        <h2>Usage</h2>
+        <div
+          class="code-block"
+          id="snippet-usage"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Token formatting</h2>
+        <div
+          class="code-block"
+          id="format-output"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Locale dates</h2>
+        <div
+          class="code-block"
+          id="locale-output"
+        ></div>
+      </section>
+    </div>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

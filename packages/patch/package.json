@@ -1,0 +1,36 @@
+{
+  "name": "@useful-libs/patch",
+  "version": "0.0.1",
+  "description": "Tiny JSON Patch (RFC 6902) and JSON Merge Patch (RFC 7386) implementation",
+  "keywords": ["json-patch", "rfc6902", "merge-patch"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "dependencies": {
+    "@useful-libs/deep-equal": "workspace:0.0.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "src/", "README.md", "CHANGELOG.md", "LICENSE"],
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
+    "prepack": "node ../../scripts/stage-publish.js",
+    "postpack": "node ../../scripts/stage-publish.js clean"
+  },
+  "license": "MIT",
+  "repository": {
+    "directory": "packages/patch",
+    "type": "git",
+    "url": "https://github.com/OctaEDLP00/useful-libs.git"
+  },
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "homepage": "https://github.com/OctaEDLP00/useful-libs"
+}

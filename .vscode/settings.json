@@ -1,19 +1,5 @@
 {
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.fixAll.eslint": "explicit"
-  },
-  "editor.formatOnSave": true,
-  "eslint.enable": true,
-  "eslint.format.enable": true,
-  "eslint.run": "onSave",
-  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "astro"],
-  "prettier.enable": true,
-  "[yaml]": {
-    "editor.indentSize": "tabSize",
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[typescript]": {
+  "[html]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[javascript]": {
@@ -25,17 +11,46 @@
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "explorer.fileNesting.patterns": {
-    "*.ts": "${capture}.d.ts"
+  "[svg]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.indentSize": "tabSize"
+  },
+  "css.customData": ["./tailwindcss.json"],
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.fixAll.eslint": "explicit"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.detectIndentation": false,
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "modificationsIfAvailable",
+  "editor.formatOnType": true,
+  "editor.insertSpaces": false,
+  "editor.quickSuggestions": {
+    "strings": "on"
   },
   "editor.wordWrap": "on",
+  "eslint.enable": true,
+  "eslint.format.enable": true,
+  "eslint.lintTask.enable": true,
+  "eslint.probe": ["javascript", "typescript", "astro", "html", "json", "jsonc", "css"],
+  "eslint.run": "onType",
+  "eslint.validate": ["javascript", "typescript", "astro", "html", "json", "jsonc", "css"],
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "json.schemas": [
-    {
-      "fileMatch": ["/biome.{json,jsonc}"],
-      "url": "https://biomejs.dev/schemas/1.9.4/schema.json"
-    }
-  ]
+  "files.associations": {
+    "*.css": "tailwindcss",
+    "*.mdx": "markdown",
+    "*.svg": "xml"
+  },
+  "js/ts.tsdk.path": "node_modules/typescript",
+  "json.validate.enable": true,
+  "prettier.enable": true
 }

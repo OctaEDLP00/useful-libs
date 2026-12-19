@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>dom-example</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Dom Example</h1>
+      <p>
+        Query, create and listen with <code>@useful-libs/dom</code>, highlighted with Shiki
+        <code>codeToHtml</code>.
+      </p>
+      <p id="stats"></p>
+
+      <section class="panel">
+        <h2>Usage</h2>
+        <div
+          class="code-block"
+          id="snippet-usage"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Live demo</h2>
+        <div id="demo-area">
+          <p class="demo-text">Hello World</p>
+          <div id="container"></div>
+        </div>
+        <div
+          class="code-block"
+          id="dom-output"
+        ></div>
+      </section>
+    </div>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

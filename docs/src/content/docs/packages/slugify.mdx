@@ -1,0 +1,45 @@
+---
+title: "@useful-libs/slugify"
+description: "Tiny utility to generate URL-friendly slugs from strings: accents removed, case folded, runs of symbols collapsed into a separator."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny utility to generate URL-friendly slugs from strings: accents removed, case folded, runs of symbols collapsed into a separator.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/slugify" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/slugify" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { slugify } from '@useful-libs/slugify'
+
+slugify('Canción Española!') // 'cancion-espanola'
+slugify('Hello World', { separator: '_' }) // 'hello_world'
+slugify('日本語 テスト', { strict: false }) // '日本語-テスト'
+```
+
+## 📚 API Reference
+
+### `slugify(text: string, options?: SlugifyOptions): string` 🔗
+
+Normalizes unicode (`NFD`, diacritics stripped, so `é`/`ñ` become `e`/`n`), optionally lowercases, then replaces runs of non-alphanumeric characters with the separator — collapsing repeats and trimming the ends. Returns `''` when nothing alphanumeric remains.
+
+### `SlugifyOptions` ⚙️
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `separator` | `string` | `'-'` | Replacement for runs of non-alphanumeric characters. |
+| `lowercase` | `boolean` | `true` | Lowercase the output. |
+| `strict` | `boolean` | `true` | Only ASCII letters/numbers survive; when `false`, unicode letters/numbers are kept too. |

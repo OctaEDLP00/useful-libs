@@ -3,27 +3,45 @@
  */
 interface UpdateParamOptions {
   /**
-   * If true, the modification will not be applied to the current instance but returned as a string.
+   * When `true`, return the updated URL as a string instead of mutating the instance.
+   * @default false
    */
   readonly returnAsString?: boolean
 }
 
 /**
- * Represents the structure of query parameters as an object.
+ * Query parameters to set; `null`/`undefined` values delete the key.
  */
 type URLParams = Record<string, string | number | boolean | null | undefined>
 
+/**
+ * Result of matching a pathname against a pattern (e.g. `/user/:id`).
+ */
 interface MatchPathResult {
+  /** Whether the pathname matched the pattern. */
   readonly matches: boolean
+  /** Captured `:param` segments keyed by name; empty when there is no match. */
   readonly params: Record<string, string>
 }
 
+/**
+ * Options for {@link URLManager.normalize}.
+ */
 interface NormalizeOptions {
-  /** Remove 'www.' prefix from the hostname */
+  /**
+   * Remove the `www.` prefix from the hostname.
+   * @default true
+   */
   readonly removeWWW?: boolean
-  /** Ensure the URL ends with a trailing slash */
+  /**
+   * Ensure the pathname ends with a trailing slash (`false` removes it, except for root `/`).
+   * @default false
+   */
   readonly trailingSlash?: boolean
-  /** Force the URL to lowercase */
+  /**
+   * Lowercase the whole URL href before normalizing.
+   * @default true
+   */
   readonly lowercase?: boolean
 }
 

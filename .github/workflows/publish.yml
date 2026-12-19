@@ -1,0 +1,61 @@
+name: Publish to NPM
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Reads the pnpm version from the packageManager field.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          # pnpm-lock.yaml is gitignored (repository policy), so the cache key
+          # is hashed from the workspace manifests instead of a lockfile.
+          cache-dependency-path: '**/package.json'
+          registry-url: https://registry.npmjs.org
+
+      # Plain install on purpose: no lockfile is committed to freeze against.
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Test packages
+        run: pnpm test
+
+      # v2 of changesets/action renamed the inputs (version → version-script,
+      # publish → publish-script, commit → commit-message, title → pr-title)
+      # and pushes release commits through the GitHub API by default.
+      - name: Version or publish with changesets
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: 'chore: version packages'
+          pr-title: 'chore: version packages'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

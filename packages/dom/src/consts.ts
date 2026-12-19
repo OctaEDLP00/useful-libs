@@ -1,18 +1,21 @@
+/** Mouse event type constants. */
 export const MOUSE_EVENT_TYPE = {
   CLICK: 'click',
-  DBCLICK: 'dbclick',
+  DBCLICK: 'dblclick',
   MOUSEUP: 'mouseup',
   MOUSEDOWN: 'mousedown',
 } as const
 
+/** Keyboard event type constants. */
 export const KEYBOARD_EVENT_TYPE = {
   KEYUP: 'keyup',
   KEYDOWN: 'keydown',
   KEYPRESS: 'keypress',
 } as const
 
+/** Input element type constants. */
 export const INPUT_TYPE = {
-  BUTTTON: 'button',
+  BUTTON: 'button',
   CHECKBOX: 'checkbox',
   COLOR: 'color',
   DATE: 'date',
@@ -26,6 +29,7 @@ export const INPUT_TYPE = {
   PASSWORD: 'password',
 } as const
 
+/** ReferrerPolicy attribute constants. */
 export const REFERRER_POLICY = {
   NO_REFERRER: 'no-referrer',
   NO_REFERRER_WHEN_DOWNGRADE: 'no-referrer-when-downgrade',
@@ -37,6 +41,7 @@ export const REFERRER_POLICY = {
   UNSAFE_URL: 'unsafe-url',
 } as const
 
+/** Anchor target attribute constants. */
 export const TARGET_TYPE = {
   _BLANK: '_blank',
   _SELF: '_self',
@@ -44,6 +49,7 @@ export const TARGET_TYPE = {
   _TOP: '_top',
 } as const
 
+/** Anchor rel attribute constants. */
 export const REL_TYPE = {
   NOOPENER: 'noopener',
   NOREFERRER: 'noreferrer',

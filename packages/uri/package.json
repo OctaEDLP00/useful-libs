@@ -1,25 +1,33 @@
 {
-  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
-  "files": [],
-  "homepage": "https://github.com/OctaEDLP00/useful-libs",
-  "license": "MIT",
   "name": "@useful-libs/uri",
-  "repository": {
-    "directory": "packages/uri",
-    "type": "github",
-    "url": "https://github.com/OctaEDLP00/useful-libs"
-  },
-  "type": "module",
-  "types": "./types.d.ts",
   "version": "0.0.1",
+  "description": "URL parsing, building, and manipulation utilities",
+  "keywords": ["url", "uri", "parsing", "manipulation"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "src/", "README.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
-    "build": "tsup index.ts --format esm --dts --outDir ../../build/uri",
+    "build": "tsdown",
     "test": "vitest --config ./vitest.config.ts",
     "coverage": "vitest run --coverage",
-    "lint": "",
-    "format": "",
-    "pack": "",
-    "publish": "",
-    "release": ""
-  }
+    "prepack": "node ../../scripts/stage-publish.js",
+    "postpack": "node ../../scripts/stage-publish.js clean"
+  },
+  "license": "MIT",
+  "repository": {
+    "directory": "packages/uri",
+    "type": "git",
+    "url": "https://github.com/OctaEDLP00/useful-libs.git"
+  },
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "homepage": "https://github.com/OctaEDLP00/useful-libs"
 }

@@ -1,0 +1,46 @@
+---
+title: "@useful-libs/async-pool"
+description: "Tiny p-limit style concurrency limiter for async tasks. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny p-limit style concurrency limiter for async tasks. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/async-pool" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/async-pool" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { pLimit } from '@useful-libs/async-pool'
+
+const limit = pLimit(2)
+const [a, b] = await Promise.all([limit(fetchA), limit(fetchB)])
+```
+
+## 📚 API Reference
+
+### `pLimit(concurrency: number): Limited` 🚦
+
+Returns a `limited(task)` runner executing at most `concurrency` tasks at once (FIFO). Throws `TypeError` unless `concurrency` is a positive integer.
+
+| Member | Signature | Description |
+|---|---|---|
+| `limited` | `<T>(task: () => T \| Promise<T>) => Promise<T>` | Enqueues work; settles with its outcome. |
+| `activeCount` | `number` | Tasks currently executing. |
+| `pendingCount` | `number` | Tasks waiting for a slot. |
+
+### `Limited` 🧾
+
+Callable runner interface with `activeCount`/`pendingCount`.

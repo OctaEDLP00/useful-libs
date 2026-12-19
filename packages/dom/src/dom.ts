@@ -1,90 +1,92 @@
-import type { Event, IDOM } from './types.d.js'
+import type { Event, IDOM } from './types.js'
 
+/** Querying, creation, and manipulation helpers around native DOM APIs. */
 export class Dom implements IDOM {
   /**
-   * Select element with document.querySelector
-   * @param {string} selector string
-   * @returns {Element | null}
+   * Finds the first element matching a CSS selector.
+   *
+   * @param selector - CSS selector string.
+   * @param context - Root to query within. Defaults to `document`.
+   * @returns The matched element, or `null`.
+   * @example
+   * ```ts
+   * new Dom().$query('p')
+   * ```
    */
   $query<T extends Element>(selector: string, context: Document | T = document): T | null {
     return context.querySelector(selector)
   }
 
   /**
-   * Select element with document.querySelectorAll
-   * @template [T=Element]
-   * @param {string} selector
-   * @param {Document | T} context
-   * @return {NodeListOf<T>}
+   * Finds all elements matching a CSS selector.
+   *
+   * @param selector - CSS selector string.
+   * @param context - Root to query within. Defaults to `document`.
+   * @returns The matching elements.
    */
   $queryAll<T extends Element>(selector: string, context: Document | T = document): NodeListOf<T> {
     return context.querySelectorAll(selector)
   }
 
   /**
-   * Select element with document.getElementByClassName
-   * @param {string} cls
-   * @returns {HTMLCollectionOf<Element>}
+   * Gets elements by class name.
+   *
+   * @param cls - Class name to look up.
+   * @returns The matching elements.
    */
   $class(cls: string): HTMLCollectionOf<Element> {
     return document.getElementsByClassName(cls)
   }
 
   /**
-   * Select element with document.getElementByClassName
-   * @param {string} cls
-   * @returns {HTMLCollectionOf<Element>}
+   * Alias of {@link Dom.$class}.
+   *
+   * @param cls - Class name to look up.
+   * @returns The matching elements.
    */
   $className(cls: string): HTMLCollectionOf<Element> {
     return document.getElementsByClassName(cls)
   }
 
   /**
-   * Select element with document.get ElementById
-   * @param {string} id
-   * @returns {HTMLElement | null}
+   * Gets an element by id.
+   *
+   * @param id - Element id.
+   * @returns The element, or `null`.
    */
   $id(id: string): HTMLElement | null {
     return document.getElementById(id)
   }
 
   /**
-   * Select element with document.getElementsByName()
-   * @param {string} name
-   * @returns {NodeListOf<Element>}
+   * Gets elements by `name` attribute.
+   *
+   * @param name - Value of the `name` attribute.
+   * @returns The matching elements.
    */
   $byName(name: string): NodeListOf<Element> {
     return document.getElementsByName(name)
   }
 
   /**
-   * Select element with document.getElementsByTagName()
-   * @param {string} tagName string
-   * @return {HTMLCollectionOf<Element>}
+   * Gets elements by tag name.
+   *
+   * @param tagName - Tag name (e.g. `'p'`).
+   * @returns The matching elements.
    */
   $byTagName(tagName: string): HTMLCollectionOf<Element> {
     return document.getElementsByTagName(tagName)
   }
 
   /**
-   * Create element document.createElement()
-   * @template {keyof HTMLElementTagNameMap} AT
-   * @typedef {Partial<HTMLElementTagNameMap[AT]> & Record<string, unknown>} Attributes
-   * @typedef {keyof HTMLElementTagNameMap} TagName
-   * @template [T=TagName]
-   * @param {T} tagName
-   * @param {Attributes<T>} attr
+   * Creates an element and assigns the given properties onto it.
+   *
+   * @param tagName - Tag name to create.
+   * @param attr - Properties to assign (e.g. `{ className: 'box' }`).
+   * @returns The created element.
    * @example
-   * ```js
-   *  // with ESModules
-   *  import { $create } from '@useful-lib/dom'
-   *
-   *  // className = class element
-   *  const el = create('element', { className: 'container', innerText: 'Text of the Element' })
-   *  //render -> <element class='container'>Text of the Element</element>
-   *
-   *  const elContainer = create('div', { className: 'container', innerText: 'Container' })
-   *  //render -> <div class='container'>Container</div>
+   * ```ts
+   * new Dom().$create('div', { className: 'box' })
    * ```
    */
   $create<T extends TagName>(
@@ -95,18 +97,14 @@ export class Dom implements IDOM {
   }
 
   /**
-   * SUPER appendChild by docuemnt.appendChild()
-   * @param {Array<Node> | Node} children
-   * @param {HTMLElement | undefined} father document.body
+   * Appends a node or array of nodes to a parent element.
+   *
+   * @param children - Node or array of nodes to append.
+   * @param father - Parent element. Defaults to `document.body`.
+   * @returns The appended node(s).
    * @example
-   * ```js
-   *  import { $append } from '@useful-lib/dom'
-   *  // if appends multiple HTMLELements use a first argument is a array
-   *  $append([childrenElements], fatherElement)
-   *  // if not appends multiple HTMLElements
-   *  $append(childrenElement, fatherElement)
-   *  // if not add the second argument by default is body
-   *  $append(childrenElement) // append in the document.body
+   * ```ts
+   * new Dom().$append(document.createElement('span'))
    * ```
    */
   $append(children: Array<Node> | Node, father: HTMLElement | undefined = document.body) {
@@ -116,20 +114,21 @@ export class Dom implements IDOM {
   }
 
   /**
-   * remove a element of the html
-   * @template [T=Element]
-   * @param {T} element
+   * Removes an element from the document.
+   *
+   * @param element - Element to remove.
    */
   $remove<T extends Element>(element: T) {
     return element.remove()
   }
 
   /**
-   * add addEventLitener
-   * @template [T=Element]
-   * @param {T} element
-   * @param {Event} typeEvent
-   * @param listener is a function or an arrow function that handles the event
+   * Adds an event listener to an element.
+   *
+   * @param element - Target element.
+   * @param typeEvent - Event name (e.g. `'click'`).
+   * @param listener - Listener callback passed to `addEventListener`.
+   * @param options - Capture flag or listener options.
    */
   $addEL<T extends Element>(
     element: T,
@@ -141,11 +140,12 @@ export class Dom implements IDOM {
   }
 
   /**
-   * remove removeEventLitener
-   * @template [T=Element]
-   * @param {T} element
-   * @param {Event} typeEvent
-   * @param listener is a function or an arrow function that handles the event
+   * Removes an event listener from an element.
+   *
+   * @param element - Target element.
+   * @param typeEvent - Event name (e.g. `'click'`).
+   * @param listener - Listener callback passed to `removeEventListener`.
+   * @param options - Capture flag or listener options.
    */
   $removeEL<T extends Element>(
     element: T,
@@ -157,4 +157,5 @@ export class Dom implements IDOM {
   }
 }
 
+/** Shared {@link Dom} singleton. */
 export const instance = new Dom()

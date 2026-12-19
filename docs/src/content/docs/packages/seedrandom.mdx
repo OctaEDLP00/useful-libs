@@ -1,0 +1,37 @@
+---
+title: "@useful-libs/seedrandom"
+description: "Tiny deterministic pseudo-random number generator factory (mulberry32). The same seed always yields the same sequence \u2014 useful for tests, procedural generation and reproducible demos."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny deterministic pseudo-random number generator factory (mulberry32). The same seed always yields the same sequence — useful for tests, procedural generation and reproducible demos.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/seedrandom" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/seedrandom" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { seedrandom } from '@useful-libs/seedrandom'
+
+const rand = seedrandom('demo')
+rand() // same value on every run
+rand() // next value in the sequence
+```
+
+## 📚 API Reference
+
+### `seedrandom(seed: string | number): () => number` 🎲
+
+Returns a generator function producing floats in `[0, 1)`. String seeds are hashed to 32 bits; number seeds are used as-is (`>>> 0`).

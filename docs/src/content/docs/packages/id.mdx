@@ -1,0 +1,128 @@
+---
+title: "@useful-libs/id"
+description: "ID generators: sequential counters, crypto-random IDs, UUID v4/v7, monotonic ULIDs and ObjectIds"
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+ID generators: sequential counters, crypto-random IDs, UUID v4/v7, monotonic ULIDs and ObjectIds. Zero dependencies — browser and Node.js (≥ 20), backed by `node:crypto` and the Web Crypto API.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/id" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/id" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { generateId, randomId, uuid, uuid7, ulid, objectId } from '@useful-libs/id'
+
+// Sequential counter
+const next = generateId({ prefix: 'usr_', pad: 4 })
+next() // 'usr_0000'
+next() // 'usr_0001'
+
+randomId() // 'V1StGXR8_Z5jdHi6B-myT' (21 URL-safe chars)
+uuid() // '9f8c8d22-3a1e-4b8a-9c3d-1f2e3d4c5b6a'
+uuid7() // '01925f6b-8c3d-7a12-9b4e-5f60718293a4' (timestamp first → sorts chronologically)
+ulid() // '01ARZ3NDEKTSV4RRFFQ69G5FAV' (sorts chronologically as a string)
+objectId() // '66f1c0a4b5d8e3f7a1c2d904' (24 hex chars)
+```
+
+## 📚 API Reference
+
+### `generateId(options?: GenerateOptions): () => string` 🔗
+
+Returns a function producing the next id of an independent sequence. Throws `RangeError` for an out-of-range `radix` or non-integer `start`/`step`/`pad`.
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `prefix` | `string` | `''` | Literal prefix prepended to every id. |
+| `start` | `number` | `0` | First value of the sequence (integer). |
+| `pad` | `number` | `0` | Minimum width, zero-padded on the left (non-negative integer). |
+| `step` | `number` | `1` | Increment after each id — negative counts down (integer). |
+| `radix` | `number` | `10` | Radix used to encode the counter, 2–36 (`36` → compact `a`…`z` ids). |
+
+### `randomId(size?: number, alphabet?: string): string` 🔗
+
+Cryptographically random id drawn from `alphabet` with `crypto.getRandomValues`. Bytes that would bias the modulo are discarded, so every character is equally likely.
+
+| Param | Type | Default | Description |
+|---|---|---|---|
+| `size` | `number` | `21` | Length of the id (positive integer). |
+| `alphabet` | `string` | `A-Za-z0-9_-` | Characters to draw from (2–256 chars). |
+
+### `uuid(): string` 🔗
+
+RFC 9562 version 4 UUID, lowercase: `3f1d7b0a-6c92-4e51-8f77-2ab4c6e90d13`.
+
+### `uuid7(): string` 🔗
+
+RFC 9562 version 7 UUID, lowercase: a 48-bit unix timestamp in milliseconds + random data, so ids sort chronologically as plain strings.
+
+Monotonic, like `ulid()`: within the same millisecond — and across clock rollbacks — the 74-bit random field is incremented instead of re-rolled.
+
+```ts
+const a = uuid7()
+const b = uuid7()
+b > a // true, always
+```
+
+### `isUuid(value: unknown): value is string` 🔍
+
+`true` for canonical UUIDs (RFC 9562 versions 1–8, RFC variant `8|9|a|b`).
+
+### `ulid(): string` 🔗
+
+Monotonic [ULID](https://github.com/ulid/spec): 26 Crockford base32 characters — 48-bit timestamp + 80 random bits — so ids sort chronologically as plain strings. Ids created in the same millisecond (or while the clock rolls back) keep increasing by incrementing the random part instead of re-rolling it.
+
+### `isUlid(value: unknown): value is string` 🔍
+
+`true` for canonical 26-char uppercase ULIDs (Crockford excludes `I`, `L`, `O`, `U`).
+
+### `parseUlid(value: string): Date` 🔗
+
+Decodes the creation timestamp embedded in the first 10 characters (millisecond precision). Throws `TypeError` on invalid input.
+
+### `objectId(): string` 🔗
+
+MongoDB-style ObjectId: 24 lowercase hex characters — 4-byte timestamp (seconds) + 5 random bytes + 3-byte counter.
+
+### `isObjectId(value: unknown): value is string` 🔍
+
+`true` for lowercase 24-hex ObjectIds.
+
+### `parseObjectId(value: string): Date` 🔗
+
+Decodes the embedded creation time (second precision). Throws `TypeError` on invalid input.
+
+## 🧪 Examples
+
+```ts
+import { generateId, ulid, parseUlid, randomId } from '@useful-libs/id'
+
+// Compact base36 event ids
+const eventId = generateId({ prefix: 'evt_', radix: 36, pad: 6 })
+eventId() // 'evt_00000a'
+
+// Sortable primary keys: sort by string, read the time back
+const rows = [ulid(), ulid(), ulid()].sort()
+parseUlid(rows[0]) // creation date of the oldest row
+
+// One-time tokens
+const token = randomId(32)
+```
+
+## ❗ Notes
+
+- Randomness comes from `node:crypto` in Node.js (looked up synchronously with `process.getBuiltinModule`, so browser bundles never pull the builtin; Web Crypto is the fallback for Node < 22.3) and from the global Web Crypto API in browsers/workers. A clear error is thrown when no CSPRNG is available.
+- `ulid()` and `uuid7()` keep their monotonic state at module level, so ids stay ordered across your whole process — create ids in creation order.
+- Prefer ULIDs (or UUIDv7) over `objectId()` when you need millisecond precision or monotonic ordering within the same second.

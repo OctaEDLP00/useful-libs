@@ -1,0 +1,42 @@
+---
+title: '@useful-libs/geo'
+description: 'Tiny geographic utilities: Haversine distance, bounding boxes and coordinate validation. Zero dependencies.'
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny geographic utilities: Haversine distance, bounding boxes and coordinate validation. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/geo" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/geo" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { haversine, boundingBox, isValidCoordinates } from '@useful-libs/geo'
+
+haversine({ latitude: 40.71, longitude: -74.0 }, { latitude: 51.5, longitude: -0.12 })
+// ~5570 km (NYC to London)
+
+boundingBox({ latitude: 0, longitude: 0 }, 100) // 100km box around origin
+isValidCoordinates({ latitude: 91, longitude: 0 }) // false
+```
+
+## 📚 API Reference
+
+| Export                                         | Signature                                                         | Description                                             |
+| ---------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------- |
+| `haversine`                                    | `(a: Coordinates, b: Coordinates, unit?: DistanceUnit) => number` | Great-circle distance (`'km'` default, `'m'`/`'mi'`).   |
+| `boundingBox`                                  | `(center: Coordinates, radiusKm: number) => BoundingBox`          | Axis-aligned box (clamps at poles, wraps antimeridian). |
+| `isValidCoordinates`                           | `(coordinates: Coordinates) => boolean`                           | Finite, lat `-90..90`, lng `-180..180`.                 |
+| `Coordinates` / `BoundingBox` / `DistanceUnit` | types                                                             | Decimal-degree shapes and `'km' \| 'm' \| 'mi'`.        |

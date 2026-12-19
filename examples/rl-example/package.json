@@ -1,0 +1,22 @@
+{
+  "name": "rl-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "example:basic": "tsx src/example-basic.ts",
+    "example:installer": "tsx src/example-installer.ts",
+    "example:loading": "tsx src/example-loading.ts",
+    "example:display": "tsx src/example-display.ts",
+    "example:ansi": "tsx src/example-ansi.ts",
+    "example:autoskills": "tsx src/autoskills-cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@useful-libs/rl": "workspace:0.0.1"
+  },
+  "devDependencies": {
+    "tsx": "4.23.13",
+    "typescript": "6.0.3"
+  }
+}

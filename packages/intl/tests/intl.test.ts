@@ -802,6 +802,15 @@ describe('Intl Package', () => {
     })
   })
 
+  // ==================== Invalid locale handling ====================
+  describe('invalid locale handling', () => {
+    it('falls back to en-US for an invalid locale tag instead of throwing', () => {
+      const date = new Date('2024-01-15T10:30:00Z')
+      expect(() => formatDate({ value: date, locales: 'not-a-locale' as never })).not.toThrow()
+      expect(() => formatCurrency({ value: 100, locales: 'xx-XX' as never })).not.toThrow()
+    })
+  })
+
   // ==================== Integration Tests ====================
   describe('integration tests', () => {
     it('should export formatCurrency and formatDate', () => {

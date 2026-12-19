@@ -2,6 +2,30 @@
 build/
 dist/
 
+# Staged publish artifacts (scripts/stage-publish.js copies build output to
+# package roots on prepack; postpack removes them; leftovers are ignored)
+packages/*/index.js
+packages/*/index.d.ts
+packages/*/node.js
+packages/*/node.d.ts
+packages/*/zod.js
+packages/*/zod.d.ts
+packages/*/valibot.js
+packages/*/valibot.d.ts
+packages/*/arktype.js
+packages/*/arktype.d.ts
+packages/*/chunk-*.js
+packages/*/parseAsync-*.d.ts
+
+# generated types
+.astro/
+
+# coverage reports
+coverage/
+
+# macOS-specific files
+.DS_Store
+
 # Logs
 logs
 *.log
@@ -38,3 +62,5 @@ pnpm-lock.yaml
 bun.lock
 yarn.lock
 
+# any file with an underscore
+_*.*

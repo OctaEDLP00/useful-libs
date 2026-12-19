@@ -1,162 +1,110 @@
-<details>
-<summary>Quick navigation 🌐</summary>
+# @useful-libs/uri
 
-- [Installation](#installation)
-- [Quick usage](#quick-usage)
-- [API](#api)
-  - [Class: URLManager](#class-urlmanager)
-  - [Static Utilities](#static-utilities)
-- [Methods & Signatures](#methods--signatures)
-- [Exhaustive Types](#exhaustive-types)
-- [Error Handling](#error-handling)
-- [Notes & Recommendations](#notes--recommendations)
-- [Contributing](#contributing)
-- [License](#license)
+Chainable URL manipulation wrapper around the native `URL` API.
 
-</details>
-
-# URLManager 🔗
-
-Expert URL manipulation for modern environments. A lightweight, chainable class wrapper around the native Web URL API, designed for clean parameter management, path joining, and URL normalization.
-
-## 📦 Installation <a id="installation"></a>
+## Install
 
 ```bash
-# npm
 npm install @useful-libs/uri
-
-# pnpm
 pnpm add @useful-libs/uri
-
-# yarn
-yarn add @useful-libs/uri
 ```
 
-> [!NOTE]
-> The package.json in this repository currently lists the name `@useful-libs/meocolors` (typo). Verify the package name before publishing or installing.
+## Usage
 
-## 🚀 Quick usage <a id="quick-usage"></a>
+```ts
+import { URLManager } from '@useful-libs/uri'
 
-```js
-import { URLManager } from '@useful-lib/url'
-
-const url = new URLManager('https://WWW.Example.Com/PATH?utm_source=ad&id=123')
-  .normalize() // => [https://example.com/path](https://example.com/path)
-  .clearTracking() // removes utm_source
+const url = new URLManager('https://www.Example.com/PATH?utm_source=ad&id=123')
+  .normalize()
+  .clearTracking()
   .setParams({ lang: 'en', theme: 'dark' })
   .toString()
-
-console.log(url)
-// => '[https://example.com/path?id=123&lang=en&theme=dark](https://example.com/path?id=123&lang=en&theme=dark)'
-
-// Check internal domains
-const isInternal = new URLManager('[https://blog.mysite.com](https://blog.mysite.com)').isInternal(
-  'mysite.com',
-) // true
+// https://example.com/path?id=123&lang=en&theme=dark
 ```
 
-## 📚 API <a id="api"></a>
-
-Public exports:
-
-- `URLManager` — The core chainable class.
-- `URLParserError` — Custom error thrown on invalid URL input.
-
-### Class: `URLManager` <a id="class-neocolors"></a>
-
-Constructor
+Throws `URLParserError` on invalid input:
 
 ```ts
-new URLManager(url: string | URL)
-```
+import { URLManager, URLParserError } from '@useful-libs/uri'
 
-Purpose: Wraps a URL and provides chainable methods for mutation. Methods that modify the URL state return the same `URLManager` instance for fluent API usage.
-
-Representative usage:
-
-```js
-const manager = new URLManager(window.location.href)
-manager.toggleParam('view', 'grid').setParams({ page: 1 })
-```
-
-### Static Utilities <a id="utilities"></a>
-
-- `URLManager.joinPath(...segments)` — Reliably joins path fragments without double slashes.
-
-## 🧾 Methods & Signatures <a id="methods--signatures"></a>
-
-Class methods — return `URLManager` (this) for chaining unless noted:
-
-| Method            | Parameters         | Returns                | Description                                                               |
-| ----------------- | ------------------ | ---------------------- | ------------------------------------------------------------------------- |
-| constructor       | url: string \| URL | URLManager             | Initializes the instance. Throws URLParserError if the URL is invalid.    |
-| getParams()       | —                  | Record<string, string> | Returns all search parameters as a plain object.                          |
-| setParams()       | params: URLParams  | this                   | Updates or deletes multiple parameters. Use null or undefined to delete.  |
-| toggleParam()     | key, value         | this                   | Adds the parameter if it doesn't exist; removes it if the value matches.  |
-| isSecure()        | —                  | boolean                | Returns true if the protocol is https.                                    |
-| clearTracking()   | —                  | this                   | Removes common tracking parameters (UTM, fbclid, gclid).                  |
-| normalize()       | options?           | this                   | Fixes casing, removes www. and manages trailing slashes based on options. |
-| getNumericParam() | key, default?      | number                 | Parses a parameter as a number with an optional fallback.                 |
-| isInternal()      | baseDomain         | boolean                | Checks if the hostname belongs to the specified domain or its subdomains. |
-| getDomain()       | —                  | string                 | Extracts the root domain (e.g., sub.example.com → example.com).           |
-| static joinPath() | ...segments        | string                 | Utility to join path segments reliably without double slashes.            |
-| matchPath()       | pattern            | MatchPathResult        | Matches the pathname against a pattern (e.g., /:id) and extracts params.  |
-| toString()        | —                  | string                 | Returns the final URL as a string.                                        |
-
-## 🧾 Exhaustive Types (from `src/types.d.ts`) <a id="exhaustive-types-from-typesdts"></a>
-
-This library ships with full TypeScript support.
-
-### `URLParams`
-
-```ts
-type URLParams = Record<string, string | number | boolean | null | undefined>
-```
-
-### `NormalizeOptions`
-
-```ts
-interface NormalizeOptions {
-  readonly removeWWW?: boolean // Default: true
-  readonly trailingSlash?: boolean // Default: false
-  readonly lowercase?: boolean // Default: true
+try {
+  new URLManager('not-a-url')
+} catch (err) {
+  if (err instanceof URLParserError) console.error(err.message)
 }
 ```
 
-### `MatchPathResult`
+## API
+
+### `new URLManager(url: string | URL)`
+
+Creates a manager around a native `URL`. Throws `URLParserError` when the
+input cannot be parsed.
+
+### Readers
+
+| Method | Signature | Description |
+| --- | --- | --- |
+| `getProtocol` | `getProtocol(): string` | Protocol without `:` (`'https'`, `'http'`) |
+| `getHostname` | `getHostname(): string` | Full hostname (`'sub.example.com'`) |
+| `getPort` | `getPort(): string` | Port (`''` when default) |
+| `getPath` | `getPath(): string` | Pathname (`'/user/42'`) |
+| `getHash` | `getHash(): string` | Fragment without `#` (`''` when absent) |
+| `getParams` | `getParams(): Record<string, string>` | All search params as a plain object |
+| `getParam` | `getParam(key: string): string \| null` | Single param value or `null` |
+| `getNumericParam` | `getNumericParam(key: string, defaultValue?: number): number` | Param parsed as `number`; `defaultValue` (default `0`) when missing/NaN |
+| `getDomain` | `getDomain(): string` | Root domain (`sub.example.com` → `example.com`) |
+| `toString` | `toString(): string` | Final URL as a string |
+
+### Writers (chainable, return `this`)
+
+| Method | Signature | Description |
+| --- | --- | --- |
+| `setParams` | `setParams(params: URLParams): this` | Set multiple params; `null`/`undefined` deletes the key |
+| `toggleParam` | `toggleParam(key: string, value: string): this` | Delete when the current value matches, otherwise set |
+| `removeParam` | `removeParam(key: string): this` | Delete a single param |
+| `clearTracking` | `clearTracking(): this` | Remove `utm_*`, `fbclid`, `gclid` params |
+| `normalize` | `normalize(options?: NormalizeOptions): this` | Lowercase (`lowercase: true`), remove `www.` (`removeWWW: true`), manage trailing slash (`trailingSlash: false`) |
 
 ```ts
-interface MatchPathResult {
-  readonly matches: boolean
-  readonly params: Record<string, string>
-}
+new URLManager('https://example.com?a=1&b=2').setParams({ a: null }) // deletes `a`
+new URLManager('https://example.com?view=grid').toggleParam('view', 'grid') // deletes `view`
+new URLManager('https://WWW.Example.com/Path/').normalize() // https://example.com/path
 ```
 
-## Notes & Recommendations <a id="notes--recommendations"></a>
+### Matchers
 
-> [!TIP]
-> Use `setParams({ key: null })` to explicitly remove a parameter from the URL in a chain.
+| Method | Signature | Description |
+| --- | --- | --- |
+| `isSecure` | `isSecure(): boolean` | `true` when protocol is `https:` |
+| `isInternal` | `isInternal(baseDomain: string): boolean` | `true` when hostname equals or ends with `.${baseDomain}` |
+| `matchPath` | `matchPath(pattern: string): MatchPathResult` | Match pathname against `/user/:id` patterns; returns `{ matches, params }` |
+| `static joinPath` | `static joinPath(...segments: string[]): string` | Join path fragments without double slashes or a trailing slash |
 
-> [!IMPORTANT]
-> The `normalize()` method by default converts the entire URL to lowercase and removes `www.`. Adjust `NormalizeOptions` if you need to preserve subdomain or path casing.
+```ts
+new URLManager('https://blog.example.com').isInternal('example.com') // true
+new URLManager('https://example.com/user/42').matchPath('/user/:id')
+// { matches: true, params: { id: '42' } }
+URLManager.joinPath('a/', '/b/') // 'a/b'
+```
 
-> [!NOTE]
-> `matchPath` is a lightweight implementation. For complex routing needs (regex, optional segments), consider specialized routers.
+### Types
 
-## 🤝 Contributing <a id="contributing"></a>
+| Type | Definition | Description |
+| --- | --- | --- |
+| `URLParams` | `Record<string, string \| number \| boolean \| null \| undefined>` | Input for `setParams` |
+| `NormalizeOptions` | `{ removeWWW?: boolean; trailingSlash?: boolean; lowercase?: boolean }` | Options for `normalize` |
+| `MatchPathResult` | `{ readonly matches: boolean; readonly params: Record<string, string> }` | Return of `matchPath` |
 
-Contributions welcome:
+### `URLParserError`
 
-- Add new named styles or correct ANSI code pairs if needed.
-- Add tests for hex/truecolor behavior and NO_COLOR handling.
-- If you add public API changes, update `src/types.d.ts` and this README.
+```ts
+class URLParserError extends Error
+```
 
-When opening a PR:
+Thrown by the `URLManager` constructor on invalid input. Import it to narrow
+catch blocks.
 
-1. Keep changes focused.
-2. Add tests for behavior changes.
-3. Update README examples if public behavior or method names change.
-
-## 📄 License <a id="license"></a>
+## License
 
 MIT

@@ -1,3 +1,4 @@
+/** Dark foreground ANSI color names. */
 const FOREGROUND_COLORS_DARK = {
   BLACK: 'black',
   BLUE: 'blue',
@@ -11,6 +12,7 @@ const FOREGROUND_COLORS_DARK = {
   YELLOW: 'yellow',
 } as const
 
+/** Bright foreground ANSI color names. */
 const FOREGROUND_COLORS_BRIGHT = {
   BLACK_BRIGHT: 'blackBright',
   BLUE_BRIGHT: 'blueBright',
@@ -22,6 +24,7 @@ const FOREGROUND_COLORS_BRIGHT = {
   YELLOW_BRIGHT: 'yellowBright',
 } as const
 
+/** Dark background ANSI color names. */
 const BACKGROUND_COLORS_DARK = {
   BG_BLACK: 'bgBlack',
   BG_BLUE: 'bgBlue',
@@ -35,6 +38,7 @@ const BACKGROUND_COLORS_DARK = {
   BG_YELLOW: 'bgYellow',
 } as const
 
+/** Bright background ANSI color names. */
 const BACKGROUND_COLORS_BRIGHT = {
   BG_BLACK_BRIGHT: 'bgBlackBright',
   BG_BLUE_BRIGHT: 'bgBlueBright',
@@ -46,6 +50,7 @@ const BACKGROUND_COLORS_BRIGHT = {
   BG_YELLOW_BRIGHT: 'bgYellowBright',
 } as const
 
+/** ANSI text modifier names. */
 const MODIFIERS = {
   BLINK: 'blink',
   BOLD: 'bold',
@@ -61,6 +66,7 @@ const MODIFIERS = {
   UNDERLINE: 'underline',
 } as const
 
+/** ANSI escape codes for all colors and modifiers. */
 const ANSI = {
   blink: [5, 25],
   bold: [1, 22],

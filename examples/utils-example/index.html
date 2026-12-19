@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>utils-example</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Utils Example</h1>
+      <p>
+        Small helpers <code>sleep</code>, <code>memoize</code>, <code>throttle</code> and
+        <code>deep-equal</code>, highlighted with Shiki <code>codeToHtml</code>.
+      </p>
+      <p id="stats"></p>
+
+      <section class="panel">
+        <h2>Usage</h2>
+        <div
+          class="code-block"
+          id="snippet-usage"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>sleep</h2>
+        <div
+          class="code-block"
+          id="sleep-output"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>memoize</h2>
+        <div
+          class="code-block"
+          id="memoize-output"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>throttle + debounce</h2>
+        <div
+          class="code-block"
+          id="throttle-output"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>deep-equal</h2>
+        <div
+          class="code-block"
+          id="deep-equal-output"
+        ></div>
+      </section>
+    </div>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

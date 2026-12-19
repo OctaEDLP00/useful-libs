@@ -1,279 +1,97 @@
-<details>
-<summary>Quick navigation 📚</summary>
+# @useful-libs
 
-- [Project Overview](#project-overview)
-- [Packages](#packages)
-- [Install](#install)
-- [Quick Examples](#quick-examples)
-  - [Logger](#logger)
-  - [Neocolors](#neocolors)
-  - [Magnifying Glass (web component)](#magnifying-glass-web-component)
-- [Development](#development)
-  - [Environment setup](#environment-setup)
-  - [Build (root / per-package)](#build-root--per-package)
-  - [Run tests](#run-tests)
-  - [Lint & format](#lint--format)
-- [Repository structure](#repository-structure)
-- [Publishing & changelog](#publishing--changelog)
-- [Contributing](#contributing)
-- [Where to find more docs](#where-to-find-more-docs)
-- [License](#license)
+A monorepo of focused, lightweight JavaScript / TypeScript utility packages. Each package solves a single concern with well-typed APIs and zero or minimal dependencies.
 
-</details>
-
-# useful-libs ⚙️
-
-A small monorepo of focused, lightweight JavaScript / TypeScript utility packages. Each package aims to solve a single concern with clear, well-typed APIs and minimal dependencies.
-
-This README is the entry point — individual packages include their own README with package-specific API and examples under `packages/<package>/README.md`.
-
----
-
-<a id="project-overview"></a>
-## Project overview
-
-This repository contains multiple packages developed together for convenience and shared tooling (CI, linting, tests). Packages can be built, tested and released independently. The design goals:
-
-- Minimal, focused packages.
-- Good TypeScript typings and small runtime surface.
-- Clear README and examples per package.
-- Monorepo layout to share development tooling and CI.
-
----
-
-<a id="packages"></a>
 ## Packages
 
-Brief list of the packages in this monorepo:
+| Package                         | README                                           | CHANGELOG                                              |
+|---------------------------------|--------------------------------------------------|--------------------------------------------------------|
+| `@useful-libs/assert`           | [[README]](/packages/assert/README.md)           | [[CHANGELOG]](/packages/assert/CHANGELOG.md)           |
+| `@useful-libs/async-pool`       | [[README]](/packages/async-pool/README.md)       | [[CHANGELOG]](/packages/async-pool/CHANGELOG.md)       |
+| `@useful-libs/b2`               | [[README]](/packages/b2/README.md)               | [[CHANGELOG]](/packages/b2/CHANGELOG.md)               |
+| `@useful-libs/cache`            | [[README]](/packages/cache/README.md)            | [[CHANGELOG]](/packages/cache/CHANGELOG.md)            |
+| `@useful-libs/case-convert`     | [[README]](/packages/case-convert/README.md)     | [[CHANGELOG]](/packages/case-convert/CHANGELOG.md)     |
+| `@useful-libs/codec`            | [[README]](/packages/codec/README.md)            | [[CHANGELOG]](/packages/codec/CHANGELOG.md)            |
+| `@useful-libs/color`            | [[README]](/packages/color/README.md)            | [[CHANGELOG]](/packages/color/CHANGELOG.md)            |
+| `@useful-libs/commands`         | [[README]](/packages/commands/README.md)         | [[CHANGELOG]](/packages/commands/CHANGELOG.md)         |
+| `@useful-libs/compose`          | [[README]](/packages/compose/README.md)          | [[CHANGELOG]](/packages/compose/CHANGELOG.md)          |
+| `@useful-libs/cookie`           | [[README]](/packages/cookie/README.md)           | [[CHANGELOG]](/packages/cookie/CHANGELOG.md)           |
+| `@useful-libs/csvx`             | [[README]](/packages/csvx/README.md)             | [[CHANGELOG]](/packages/csvx/CHANGELOG.md)             |
+| `@useful-libs/date`             | [[README]](/packages/date/README.md)             | [[CHANGELOG]](/packages/date/CHANGELOG.md)             |
+| `@useful-libs/deep-equal`       | [[README]](/packages/deep-equal/README.md)       | [[CHANGELOG]](/packages/deep-equal/CHANGELOG.md)       |
+| `@useful-libs/deep-merge`       | [[README]](/packages/deep-merge/README.md)       | [[CHANGELOG]](/packages/deep-merge/CHANGELOG.md)       |
+| `@useful-libs/diff`             | [[README]](/packages/diff/README.md)             | [[CHANGELOG]](/packages/diff/CHANGELOG.md)             |
+| `@useful-libs/dom`              | [[README]](/packages/dom/README.md)              | [[CHANGELOG]](/packages/dom/CHANGELOG.md)              |
+| `@useful-libs/emitter`          | [[README]](/packages/emitter/README.md)          | [[CHANGELOG]](/packages/emitter/CHANGELOG.md)          |
+| `@useful-libs/falsify`          | [[README]](/packages/falsify/README.md)          | [[CHANGELOG]](/packages/falsify/CHANGELOG.md)          |
+| `@useful-libs/fetch-retry`      | [[README]](/packages/fetch-retry/README.md)      | [[CHANGELOG]](/packages/fetch-retry/CHANGELOG.md)      |
+| `@useful-libs/geo`              | [[README]](/packages/geo/README.md)              | [[CHANGELOG]](/packages/geo/CHANGELOG.md)              |
+| `@useful-libs/graph`            | [[README]](/packages/graph/README.md)            | [[CHANGELOG]](/packages/graph/CHANGELOG.md)            |
+| `@useful-libs/hash`             | [[README]](/packages/hash/README.md)             | [[CHANGELOG]](/packages/hash/CHANGELOG.md)             |
+| `@useful-libs/http-status`      | [[README]](/packages/http-status/README.md)      | [[CHANGELOG]](/packages/http-status/CHANGELOG.md)      |
+| `@useful-libs/id`               | [[README]](/packages/id/README.md)               | [[CHANGELOG]](/packages/id/CHANGELOG.md)               |
+| `@useful-libs/intl`             | [[README]](/packages/intl/README.md)             | [[CHANGELOG]](/packages/intl/CHANGELOG.md)             |
+| `@useful-libs/keyboard`         | [[README]](/packages/keyboard/README.md)         | [[CHANGELOG]](/packages/keyboard/CHANGELOG.md)         |
+| `@useful-libs/logger`           | [[README]](/packages/logger/README.md)           | [[CHANGELOG]](/packages/logger/CHANGELOG.md)           |
+| `@useful-libs/logic`            | [[README]](/packages/logic/README.md)            | [[CHANGELOG]](/packages/logic/CHANGELOG.md)            |
+| `@useful-libs/magnifying-glass` | [[README]](/packages/magnifying-glass/README.md) | [[CHANGELOG]](/packages/magnifying-glass/CHANGELOG.md) |
+| `@useful-libs/memoize`          | [[README]](/packages/memoize/README.md)          | [[CHANGELOG]](/packages/memoize/CHANGELOG.md)          |
+| `@useful-libs/mime`             | [[README]](/packages/mime/README.md)             | [[CHANGELOG]](/packages/mime/CHANGELOG.md)             |
+| `@useful-libs/morph`            | [[README]](/packages/morph/README.md)            | [[CHANGELOG]](/packages/morph/CHANGELOG.md)            |
+| `@useful-libs/mutex`            | [[README]](/packages/mutex/README.md)            | [[CHANGELOG]](/packages/mutex/CHANGELOG.md)            |
+| `@useful-libs/neocolors`        | [[README]](/packages/neocolors/README.md)        | [[CHANGELOG]](/packages/neocolors/CHANGELOG.md)        |
+| `@useful-libs/option`           | [[README]](/packages/option/README.md)           | [[CHANGELOG]](/packages/option/CHANGELOG.md)           |
+| `@useful-libs/patch`            | [[README]](/packages/patch/README.md)            | [[CHANGELOG]](/packages/patch/CHANGELOG.md)            |
+| `@useful-libs/permissions`      | [[README]](/packages/permissions/README.md)      | [[CHANGELOG]](/packages/permissions/CHANGELOG.md)      |
+| `@useful-libs/promise`          | [[README]](/packages/promise/README.md)          | [[CHANGELOG]](/packages/promise/CHANGELOG.md)          |
+| `@useful-libs/query-cast`       | [[README]](/packages/query-cast/README.md)       | [[CHANGELOG]](/packages/query-cast/CHANGELOG.md)       |
+| `@useful-libs/queue`            | [[README]](/packages/queue/README.md)            | [[CHANGELOG]](/packages/queue/CHANGELOG.md)            |
+| `@useful-libs/regex-builder`    | [[README]](/packages/regex-builder/README.md)    | [[CHANGELOG]](/packages/regex-builder/CHANGELOG.md)    |
+| `@useful-libs/repeat`           | [[README]](/packages/repeat/README.md)           | [[CHANGELOG]](/packages/repeat/CHANGELOG.md)           |
+| `@useful-libs/result`           | [[README]](/packages/result/README.md)           | [[CHANGELOG]](/packages/result/CHANGELOG.md)           |
+| `@useful-libs/retry`            | [[README]](/packages/retry/README.md)            | [[CHANGELOG]](/packages/retry/CHANGELOG.md)            |
+| `@useful-libs/rl`               | [[README]](/packages/rl/README.md)               | [[CHANGELOG]](/packages/rl/CHANGELOG.md)               |
+| `@useful-libs/seedrandom`       | [[README]](/packages/seedrandom/README.md)       | [[CHANGELOG]](/packages/seedrandom/CHANGELOG.md)       |
+| `@useful-libs/semaphore`        | [[README]](/packages/semaphore/README.md)        | [[CHANGELOG]](/packages/semaphore/CHANGELOG.md)        |
+| `@useful-libs/slugify`          | [[README]](/packages/slugify/README.md)          | [[CHANGELOG]](/packages/slugify/CHANGELOG.md)          |
+| `@useful-libs/storage`          | [[README]](/packages/storage/README.md)          | [[CHANGELOG]](/packages/storage/CHANGELOG.md)          |
+| `@useful-libs/state-machine`    | [[README]](/packages/state-machine/README.md)    | [[CHANGELOG]](/packages/state-machine/CHANGELOG.md)    |
+| `@useful-libs/sleep`            | [[README]](/packages/sleep/README.md)            | [[CHANGELOG]](/packages/sleep/CHANGELOG.md)            |
+| `@useful-libs/throttle`         | [[README]](/packages/throttle/README.md)         | [[CHANGELOG]](/packages/throttle/CHANGELOG.md)         |
+| `@useful-libs/truncate`         | [[README]](/packages/truncate/README.md)         | [[CHANGELOG]](/packages/truncate/CHANGELOG.md)         |
+| `@useful-libs/types`            | [[README]](/packages/types/README.md)            | [[CHANGELOG]](/packages/types/CHANGELOG.md)            |
+| `@useful-libs/tree`             | [[README]](/packages/tree/README.md)             | [[CHANGELOG]](/packages/tree/CHANGELOG.md)             |
+| `@useful-libs/trie`             | [[README]](/packages/trie/README.md)             | [[CHANGELOG]](/packages/trie/CHANGELOG.md)             |
+| `@useful-libs/uri`              | [[README]](/packages/uri/README.md)              | [[CHANGELOG]](/packages/uri/CHANGELOG.md)              |
+| `@useful-libs/vanilla-i18n`     | [[README]](/packages/vanilla-i18n/README.md)     | [[CHANGELOG]](/packages/vanilla-i18n/CHANGELOG.md)     |
 
-- `@useful-libs/dom` — DOM helper utilities (create, query, append, events).
-- `@useful-libs/logger` — Lightweight console logger with styled prefixes.
-- `@useful-libs/falsify` — Rich falsy/truthy heuristics utility.
-- `@useful-libs/magnifying-glass` — Image magnifier function + `<magnifying-glass>` web component.
-- `@useful-libs/csvx` — Tiny CSV parser / serializer and `CSVTable` helper.
-- `@useful-libs/intl` — Thin wrappers around `Intl` for currency / date formatting.
-- `@useful-libs/neocolors` — ANSI color helpers with truecolor (hex) support.
-- `@useful-libs/vanilla-react-hook` — Minimal hook-like utilities (`useState`, `useEffect`) for small utilities/tests.
-
-Each package lives under `packages/<package-name>/`. See their individual README files for full API docs and examples.
-
----
-
-<a id="install"></a>
 ## Install
 
-You typically install individual packages (when published). Example:
-
 ```bash
-# npm
-npm install @useful-libs/logger
-
-# pnpm
-pnpm add @useful-libs/logger
-
-# yarn
-yarn add @useful-libs/logger
+pnpm add @useful-libs/<package-name>
 ```
 
-When developing locally in the monorepo use the workspace tooling (pnpm is recommended for this repo).
-
----
-
-<a id="quick-examples"></a>
-## Quick examples
-
-These short examples show common usage. For full details and additional examples, open the package README.
-
-<a id="logger"></a>
-### Logger
-
-```js
-import { Logger } from '@useful-libs/logger'
-
-const logger = Logger.getInstance()
-logger.info('Server started on port', 3000)
-logger.warn('Cache size high')
-logger.error('Unexpected error', new Error('boom'))
-```
-
-- Toggle logging off/on with: `Logger.getInstance().toggleLogging = false`.
-
-<a id="neocolors"></a>
-### Neocolors
-
-```js
-import { Neocolors, setColorEnabled } from '@useful-libs/neocolors'
-
-console.log(new Neocolors('hello').red().bold().toString()) // colored output
-setColorEnabled(false)
-console.log(new Neocolors('plain').red().toString()) // prints 'plain' without ANSI sequences
-setColorEnabled(null) // revert to automatic detection
-```
-
-- The package respects `NO_COLOR` and offers `setColorEnabled()` for programmatic control.
-
-<a id="magnifying-glass-web-component"></a>
-### Magnifying Glass (web component)
-
-Programmatic:
-
-```js
-import { magnifyingGlass } from '@useful-libs/magnifying-glass'
-const img = document.querySelector('img#hero')
-const instance = magnifyingGlass(img, { zoom: 2, lensSize: 150 })
-// when done:
-instance.destroy()
-```
-
-Web component (declarative):
-
-```html
-<script type="module">
-  import '@useful-libs/magnifying-glass/component/magnifying-glass'
-</script>
-
-<magnifying-glass src="/photo.jpg" zoom="2" lens-size="150"></magnifying-glass>
-```
-
----
-
-<a id="development"></a>
 ## Development
-
-The following covers typical local development tasks: installing dependencies, building packages, running tests and linting.
-
-<a id="environment-setup"></a>
-### Environment setup
-
-- Install Node.js (use the version specified in `.node-version`).
-- Install pnpm (recommended for workspaces) or use npm/yarn workspaces if preferred.
-- From repository root:
 
 ```bash
 pnpm install
+pnpm test          # run all package tests
+pnpm build         # build all packages
+pnpm lint          # lint packages, examples and scripts
+pnpm format:check  # verify formatting
 ```
 
-<a id="build-root--per-package"></a>
-### Build (root / per-package)
+Build output goes to `build/<name>/` (ESM `.js` + `.d.ts`).
 
-Build all packages:
+## Release workflow
 
-```bash
-pnpm -r run build
-```
+This repo uses [Changesets](https://github.com/changesets/changesets).
 
-Build a single package:
+1. Run `pnpm changeset` to declare which packages changed and what bump (major/minor/patch).
+2. Commit the generated `.md` file.
+3. Push to `master` — CI creates a "Version Packages" PR.
+4. Merge the PR — CI publishes all bumped packages to npm.
 
-```bash
-cd packages/neocolors
-pnpm run build
-```
-
-Notes:
-- The monorepo build convention often writes compiled output to a top-level `build/<package>/` folder. See `BUILD_STRUCTURE.md` for details.
-- Ensure package `package.json` scripts follow the convention (`build` script, `test`, etc.).
-
-<a id="run-tests"></a>
-### Run tests
-
-Run all tests across the workspace:
-
-```bash
-pnpm -r test
-```
-
-Run tests for a single package:
-
-```bash
-cd packages/neocolors
-pnpm test
-```
-
-Testing tips:
-- Tests should be isolated and restore mutated globals (example: restore `process.env.NO_COLOR` after changing it).
-- Use `pnpm -r test` to reproduce CI behavior locally.
-
-<a id="lint--format"></a>
-### Lint & format
-
-Run lint across workspace:
-
-```bash
-pnpm -r run lint
-```
-
-Format code:
-
-```bash
-pnpm -r run format
-```
-
-Follow the project ESLint / Prettier rules. If you add new rules, document the rationale in a PR.
-
----
-
-<a id="repository-structure"></a>
-## Repository structure
-
-High-level structure:
-
-```
-/ (repo root)
-├── packages/           # package workspaces
-│   ├── dom/
-│   ├── logger/
-│   ├── falsify/
-│   └── ...
-├── build/              # compiled output (generated)
-├── examples/           # demo projects
-├── .github/            # CI workflows
-├── CONTRIBUTING.md
-├── BUILD_STRUCTURE.md
-├── CHANGELOG.md
-└── README.md
-```
-
----
-
-<a id="publishing--changelog"></a>
-## Publishing & changelog
-
-- Keep `CHANGELOG.md` up-to-date for release notes, or maintain per-package changelogs if you prefer.
-- Recommended release flow:
-  1. Update code and tests.
-  2. Update `CHANGELOG.md` and bump the package `version`.
-  3. Build the package.
-  4. Publish via CI or `npm publish` from the package folder.
-- Prefer automated release tooling for consistent releases (tagging, changelog generation).
-
----
-
-<a id="contributing"></a>
-## Contributing
-
-See `CONTRIBUTING.md` for contribution guidelines, commit message style, PR checklist and CI expectations.
-
-Short version:
-- Fork, branch, implement small focused changes.
-- Add tests for new behavior.
-- Update docs and types when public APIs change.
-- Run lint/tests locally before opening a PR.
-
----
-
-<a id="where-to-find-more-docs"></a>
-## Where to find more docs
-
-- Package READMEs: `packages/<package>/README.md`
-- Build layout: `BUILD_STRUCTURE.md`
-- Contribution guide: `CONTRIBUTING.md`
-- Changelog: `CHANGELOG.md`
-
-If you'd like, I can generate a release draft or a changelog summary from recent commits — indicate the last published tag and I can prepare a draft for review.
-
----
-
-<a id="license"></a>
 ## License
 
-MIT — see `LICENSE` in the repository root.
+MIT

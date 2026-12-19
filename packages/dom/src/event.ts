@@ -1,3 +1,4 @@
+/** Maps event names to their corresponding Event types. */
 export type EventMap = {
   click: MouseEvent
   dblclick: MouseEvent
@@ -20,7 +21,14 @@ export type EventMap = {
   contextmenu: MouseEvent
 }
 
-const on = <E extends Element, K extends Keyof<EventMap>>(
+/** Attaches an event listener to an element or document.
+ *
+ * @param event - Event name (e.g. `'click'`).
+ * @param handler - Handler receiving the typed event.
+ * @param el - Target element or document. Defaults to `document`.
+ * @param options - Capture flag or listener options.
+ */
+const on = <E extends Element, K extends keyof EventMap>(
   event: K,
   handler: (e: EventMap[K]) => void,
   el?: E | Document,
@@ -30,15 +38,23 @@ const on = <E extends Element, K extends Keyof<EventMap>>(
     el.addEventListener(event, handler as EventListener, options)
   : document.addEventListener(event, handler as EventListener, options)
 
-const once = <E extends Element, K extends Keyof<EventMap>>(
+/** Attaches a one-time event listener to an element or document.
+ *
+ * @param event - Event name (e.g. `'click'`).
+ * @param handler - Handler receiving the typed event.
+ * @param el - Target element or document. Defaults to `document`.
+ * @param options - Capture flag or listener options (merged with `{ once: true }`).
+ */
+const once = <E extends Element, K extends keyof EventMap>(
   event: K,
   handler: (e: EventMap[K]) => void,
   el?: E | Document,
   options?: boolean | AddEventListenerOptions,
-): void =>
-  el ?
-    el.addEventListener(event, handler as EventListener, options)
-  : document.addEventListener(event, handler as EventListener, options)
+): void => {
+  const opts: AddEventListenerOptions =
+    typeof options === 'object' && options !== null ? { ...options, once: true } : { once: true }
+  const target = el ?? document
+  target.addEventListener(event, handler as EventListener, opts)
+}
 
 export { on, once }
-export default { on, once }

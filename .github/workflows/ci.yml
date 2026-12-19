@@ -2,31 +2,76 @@ name: CI
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
   pull_request:
-    branches:
-      - master
 
 jobs:
-  test-and-build:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Reads the pnpm version from the packageManager field.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
-          cache: 'pnpm'
-      - name: Install deps
+          node-version: 22
+          cache: pnpm
+          # pnpm-lock.yaml is gitignored (repository policy), so the cache key
+          # is hashed from the workspace manifests instead of a lockfile.
+          cache-dependency-path: '**/package.json'
+
+      # Plain install on purpose: no lockfile is committed to freeze against.
+      - name: Install dependencies
         run: pnpm install
+
+      - name: Format check
+        run: pnpm format:check
+
       - name: Lint
         run: pnpm lint
-      - name: Run tests
-        run: pnpm test
-      - name: Build
+
+      - name: Typecheck packages
+        run: pnpm typecheck
+
+      - name: Build packages
         run: pnpm build
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v6
+
+      - name: Pack dry-run
+        run: pnpm pack:check
+
+      - name: Test packages
+        run: pnpm test
+
+      - name: Build docs
+        run: pnpm docs-build
+
+  # The codec package promises Node.js 22.15.0+, while the build toolchain
+  # requires newer releases. This job validates the exact runtime minimum.
+  codec-min-node:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js (codec minimum)
+        uses: actions/setup-node@v7
         with:
-          name: build
-          path: build
+          node-version: 22.15.0
+          cache: pnpm
+          cache-dependency-path: '**/package.json'
+
+      # Relax engine checks: dev tooling declares higher Node.js engines than
+      # the codec runtime baseline.
+      - name: Install dependencies
+        run: pnpm install --config.engine-strict=false
+
+      - name: Test codec at the minimum Node.js version
+        run: pnpm --filter @useful-libs/codec exec vitest run

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>storage-example</title>
+  </head>
+  <body>
+    <main id="app">
+      <h1>storage-example</h1>
+      <p>
+        Typed, versioned storage with <code>@useful-libs/storage</code>. The demo uses an isolated
+        memory adapter; the last button also writes to <code>localStorage</code>.
+      </p>
+
+      <section>
+        <h2>Actions</h2>
+        <button
+          id="run-core"
+          type="button"
+        >
+          set / get / remove
+        </button>
+        <button
+          id="increment"
+          type="button"
+        >
+          counter.update(n + 1)
+        </button>
+        <button
+          id="migrate"
+          type="button"
+        >
+          Migrate v1 → v2
+        </button>
+        <button
+          id="local-storage"
+          type="button"
+        >
+          Persist to localStorage
+        </button>
+        <button
+          id="clear-log"
+          type="button"
+        >
+          Clear log
+        </button>
+      </section>
+
+      <section>
+        <h2>Output</h2>
+        <pre id="output"></pre>
+      </section>
+    </main>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

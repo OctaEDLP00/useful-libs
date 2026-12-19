@@ -1,0 +1,19 @@
+{
+  "name": "intl-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@useful-libs/intl": "workspace:0.0.1",
+    "shiki": "4.4.3"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.2.2"
+  }
+}

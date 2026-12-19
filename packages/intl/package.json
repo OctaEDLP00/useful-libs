@@ -1,30 +1,33 @@
 {
-  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
-  "files": [
-    "index.ts",
-    "src/index.d.ts",
-    "src/const.ts",
-    "src/format.ts"
-  ],
-  "homepage": "https://github.com/OctaEDLP00/useful-libs",
-  "license": "MIT",
   "name": "@useful-libs/intl",
-  "repository": {
-    "directory": "packages/intl",
-    "type": "github",
-    "url": "https://github.com/OctaEDLP00/useful-libs"
-  },
-  "type": "module",
-  "types": "./types.d.ts",
   "version": "0.0.1",
+  "description": "Internationalization formatting helpers (number, currency, date, relative time)",
+  "keywords": ["intl", "i18n", "currency", "date"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "src/", "README.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
-    "build": "tsup index.ts --format esm --dts --outDir ../../build/intl",
+    "build": "tsdown",
     "test": "vitest",
     "coverage": "vitest run --coverage",
-    "lint": "",
-    "format": "",
-    "pack": "",
-    "publish": "",
-    "release": ""
-  }
+    "prepack": "node ../../scripts/stage-publish.js",
+    "postpack": "node ../../scripts/stage-publish.js clean"
+  },
+  "license": "MIT",
+  "repository": {
+    "directory": "packages/intl",
+    "type": "git",
+    "url": "https://github.com/OctaEDLP00/useful-libs.git"
+  },
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "homepage": "https://github.com/OctaEDLP00/useful-libs"
 }

@@ -4,58 +4,72 @@
     "email": "octavio.pincha@gmail.com",
     "url": "https://github.com/OctaEDLP00/useful-libs/issues"
   },
-  "description": "",
+  "dependencies": {
+    "@changesets/cli": "3.1.0"
+  },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/cz-commitlint": "21.3.0",
     "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.0.1",
     "@types/eslint": "9.6.1",
-    "@types/node": "25.6.0",
-    "typescript-eslint": "8.59.0",
-    "@typescript-eslint/eslint-plugin": "8.59.0",
-    "@typescript-eslint/parser": "8.59.0",
-    "eslint": "10.2.1",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.5.0",
-    "tsup": "8.5.1",
+    "@types/node": "26.6.11",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "@useful-libs/rl": "workspace:0.0.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "commitizen": "4.3.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-prettier": "5.5.7",
+    "globals": "17.14.0",
+    "husky": "9.1.7",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tsdown": "0.23.7",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "vitest": "4.1.5"
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
   },
   "engines": {
-    "node": ">=18",
-    "pnpm": ">=10.33.0"
+    "node": ">=22.18.0"
   },
   "funding": [
     {
-      "type": "Patreon",
-      "url": "https://patreon.com/"
-    },
-    {
       "type": "Paypal",
-      "url": "https://paypal.com/"
+      "url": "https://paypal.me/octacaro00"
     }
   ],
-  "keywords": [
-    "typescript",
-    "ts",
-    "dom",
-    "log",
-    "javascript"
-  ],
+  "keywords": ["typescript", "ts", "dom", "log", "javascript"],
   "license": "MIT",
   "name": "useful-libs",
+  "packageManager": "pnpm@12.30.1",
+  "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OctaEDLP00/useful-libs"
   },
   "scripts": {
-    "build": "pnpm -r --filter=\"./packages/*\" run build && pnpm run build:organize",
+    "build": "pnpm -r --filter=\"./packages/*\" run build",
     "build:organize": "node scripts/organize-build.js",
-    "format": "pnpm -r --filter=\"./packages/*\" run format",
-    "lint": "pnpm -r --filter=\"./packages/*\" run lint",
-    "pack": "pnpm -r --filter=\"./packages/*\" run publish pack",
-    "publish": "pnpm -r --filter=\"./packages/*\" run publish --access public",
-    "release": "pnpm -r --filter=\"./packages/*\" run release --first-realease",
+    "changeset": "changeset",
+    "coverage": "pnpm -r --filter=\"./packages/*\" run coverage",
+    "dev": "pnpm -r --filter=\"./docs/\" run dev",
+    "docs-build": "pnpm -r --filter=\"./docs/\" run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint packages examples scripts",
+    "pack:check": "node scripts/check-packages-pack.js",
+    "release": "changeset publish",
+    "serve-example-rl": "tsx scripts/serve-example-rl.ts",
     "test": "pnpm -r --filter=\"./packages/*\" run test",
-    "coverage": "pnpm -r --filter=\"./packages/*\" run coverage"
+    "typecheck": "pnpm -r --filter=\"./packages/*\" exec tsc -p tsconfig.build.json --noEmit",
+    "typecheck:examples": "pnpm -r --filter=\"./examples/*\" --no-bail exec tsc --noEmit",
+    "version-packages": "changeset version"
   },
   "type": "module",
   "version": "0.0.1"

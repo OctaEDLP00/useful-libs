@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>vanilla-i18n-example</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1 data-i18n="app.title">Vanilla i18n Example</h1>
+      <p>
+        Translate DOM bindings with <code>@useful-libs/vanilla-i18n</code>, highlighted with Shiki
+        <code>codeToHtml</code>.
+      </p>
+      <p id="stats"></p>
+
+      <section class="panel">
+        <h2>Usage</h2>
+        <div
+          class="code-block"
+          id="snippet-usage"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Live demo</h2>
+        <div id="demo-area">
+          <p data-i18n="greeting"></p>
+
+          <label>
+            <span data-i18n="label.name"></span>
+            <input
+              data-i18n="label.name"
+              data-i18n-attr="placeholder"
+            />
+          </label>
+
+          <div>
+            <span data-i18n="lang.switch"></span>
+            <button
+              class="lang-btn"
+              data-lang="en"
+            >
+              English
+            </button>
+            <button
+              class="lang-btn"
+              data-lang="es"
+            >
+              Español
+            </button>
+            <button
+              class="lang-btn"
+              data-lang="fr"
+            >
+              Français
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

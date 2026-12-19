@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>magnifying-glass-example</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Magnifying Glass Example</h1>
+      <p>
+        Hover to zoom with <code>@useful-libs/magnifying-glass</code>, highlighted with Shiki
+        <code>codeToHtml</code>.
+      </p>
+      <p id="stats"></p>
+
+      <section class="panel">
+        <h2>Usage</h2>
+        <div
+          class="code-block"
+          id="snippet-usage"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Live demo</h2>
+        <p>Hover over the image to see the magnifier.</p>
+        <div id="demo-area">
+          <magnifying-glass
+            src="https://picsum.photos/800/600/"
+            lens-size="200"
+            lens-format="square"
+            alt="Demo photo"
+          ></magnifying-glass>
+        </div>
+      </section>
+    </div>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

@@ -4,12 +4,13 @@
     "rootDir": "src",
     "outDir": "dist",
     "declaration": true,
-    "declarationMap": false,
+    "declarationMap": true,
     "emitDeclarationOnly": false,
     "noImplicitAny": true,
     "strict": true,
     "isolatedModules": false,
-    "noEmit": false,
+    "noEmit": false
   },
-  "exclude": ["node_modules", "dist", "./tests/*.test.ts"],
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts"]
 }

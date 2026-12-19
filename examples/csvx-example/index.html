@@ -2,15 +2,66 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width"
+    />
     <title>csvx-example</title>
   </head>
   <body>
     <div id="app">
       <h1>CSVX Example</h1>
-      <pre><code class='language-json'></code></pre>
+      <p>
+        Parse CSV with
+        <code> @useful-libs/csvx </code>
+      </p>
+      <p id="stats"></p>
+
+      <section class="panel">
+        <h2>Usage</h2>
+        <div
+          class="code-block"
+          id="snippet-usage"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Input CSV</h2>
+        <div
+          class="code-block"
+          id="csv-source"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Parsed JSON</h2>
+        <div
+          class="code-block"
+          id="json-output"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>Serialized CSV (adults only)</h2>
+        <div
+          class="code-block"
+          id="csv-output"
+        ></div>
+      </section>
+
+      <section class="panel">
+        <h2>HTML table (adults only)</h2>
+        <div id="table-output"></div>
+      </section>
     </div>
-    <script type="module" src="/src/main.ts"></script>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
   </body>
 </html>

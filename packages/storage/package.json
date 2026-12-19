@@ -1,0 +1,82 @@
+{
+  "name": "@useful-libs/storage",
+  "version": "0.0.1",
+  "description": "Type-safe storage with adapters, serializers, versions and migrations",
+  "keywords": ["storage", "localstorage", "indexeddb", "validation", "zod"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./zod": {
+      "types": "./zod.d.ts",
+      "import": "./zod.js",
+      "default": "./zod.js"
+    },
+    "./valibot": {
+      "types": "./valibot.d.ts",
+      "import": "./valibot.js",
+      "default": "./valibot.js"
+    },
+    "./arktype": {
+      "types": "./arktype.d.ts",
+      "import": "./arktype.js",
+      "default": "./arktype.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "zod.js",
+    "zod.d.ts",
+    "valibot.js",
+    "valibot.d.ts",
+    "arktype.js",
+    "arktype.d.ts",
+    "src/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
+    "prepack": "node ../../scripts/stage-publish.js",
+    "postpack": "node ../../scripts/stage-publish.js clean"
+  },
+  "license": "MIT",
+  "repository": {
+    "directory": "packages/storage",
+    "type": "git",
+    "url": "https://github.com/OctaEDLP00/useful-libs.git"
+  },
+  "bugs": "https://github.com/OctaEDLP00/useful-libs/issues",
+  "homepage": "https://github.com/OctaEDLP00/useful-libs",
+  "peerDependencies": {
+    "arktype": "^2.2.3",
+    "valibot": "^1.5.0",
+    "zod": "^4.6.5"
+  },
+  "peerDependenciesMeta": {
+    "arktype": {
+      "optional": true
+    },
+    "valibot": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "arktype": "^2.2.3",
+    "valibot": "^1.5.0",
+    "zod": "^4.6.5"
+  }
+}

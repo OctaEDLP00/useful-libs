@@ -8,6 +8,8 @@
     "pflannery.vscode-versionlens",
     "esbenp.prettier-vscode",
     "bierner.markdown-preview-github-styles",
-    "yzhang.markdown-all-in-one"
+    "yzhang.markdown-all-in-one",
+    "tobermory.es6-string-html",
+    "astro-build.astro-vscode"
   ]
 }

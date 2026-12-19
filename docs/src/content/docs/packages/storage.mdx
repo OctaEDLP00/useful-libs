@@ -1,0 +1,115 @@
+---
+title: "@useful-libs/storage"
+description: "Type-safe storage with adapters, serializers, versions and migrations. Core stays dependency-free; schema libraries integrate through subpaths."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Type-safe storage with adapters, serializers, versions and migrations. Core stays dependency-free; schema libraries integrate through subpaths.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/storage" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/storage" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { createStorage } from '@useful-libs/storage'
+
+const storage = createStorage({ version: 2 })
+await storage.set('theme', 'dark')
+await storage.get('theme') // 'dark'
+
+// Scoped entry with default
+const counter = storage.define('counter', { default: 0 })
+await counter.update(n => n + 1)
+```
+
+Validation uses [Standard Schema](https://standardschema.dev/) (`StandardSchemaV1`, native in Zod v4, Valibot, ArkType) — no validator dependency in core:
+
+```ts
+const storage = createStorage({ schemas: { user: UserSchema } })
+await storage.set('user', user) // throws on invalid data
+```
+
+## 📚 API Reference
+
+| Export | Signature | Description |
+|---|---|---|
+| `createStorage` | `(options?: CreateStorageOptions) => Storage` | Instance with optional adapter, serializer, schemas, version, migrations. |
+| `memoryAdapter` | `() => StorageAdapter` | Map-backed adapter (fresh store per call; share the instance to share data). |
+| `localStorageAdapter` | `() => StorageAdapter` | Persistent browser adapter (throws when unavailable). |
+| `sessionStorageAdapter` | `() => StorageAdapter` | Per-tab browser adapter (throws when unavailable). |
+| `indexedDBAdapter` | `(options?: { db?, store? }) => StorageAdapter` | Async browser adapter, opens one connection per instance. |
+| `jsonSerializer` | `Serializer` | Default JSON codec. |
+| `Storage` | interface | `get` / `set` / `remove` / `define` (all async). |
+| `StorageEntry` / `DefinedStorageEntry` | interfaces | Scoped `{ get, set, remove, update }` handle (default-aware overloads). |
+| `StorageAdapter` / `Serializer` | interfaces | Backend and codec contracts. |
+| `StandardSchema` / `StorageSchemas` | types | Validator shape and per-key map. |
+| `StorageMigrations` / `CreateStorageOptions` / `DefineOptions` | types | Migration map and option bags. |
+
+Values persist as `{ v, data }` envelopes only when `version` is configured; reads migrate stale data forward (ascending, missing versions pass through) and persist the result. Validation runs on both write and read.
+
+## Integrations
+
+Subpaths re-exporting validators with native Standard Schema support — their schemas work directly in `schemas`/`define`:
+
+```ts
+import { z } from '@useful-libs/storage/zod'
+import { v } from '@useful-libs/storage/valibot'
+import { type } from '@useful-libs/storage/arktype'
+```
+
+## Custom adapters (provider plugins)
+
+`StorageAdapter` is the public contract for backend plugins. Any service that can
+read, write and delete a string by key can be used as an adapter — including
+remote services such as Cloudflare KV, Firebase or Supabase. Serialization,
+Standard Schema validation, versioning, migrations and `define()` entries work
+on top of every adapter automatically.
+
+```ts
+import { createStorage, type StorageAdapter } from '@useful-libs/storage'
+
+function kvAdapter(
+  client: {
+    get(key: string): Promise<string | null>
+    put(key: string, value: string): Promise<void>
+    delete(key: string): Promise<void>
+  },
+  namespace = 'app',
+): StorageAdapter {
+  const scoped = (key: string) => `${namespace}:${key}`
+
+  return {
+    get: key => client.get(scoped(key)),
+    set: (key, value) => client.put(scoped(key), value),
+    remove: key => client.delete(scoped(key)),
+  }
+}
+
+const storage = createStorage({
+  adapter: kvAdapter(kv),
+  version: 2,
+})
+```
+
+Adapters own provider-specific concerns such as key namespacing, authentication
+and native TTL options. Note that `entry.update()` is a read-modify-write
+operation, so remote adapters with concurrent writers should handle conflicts
+at the provider level if atomic updates are required.
+
+## TODO
+
+- [ ] Future web adapters: cookie, Cache Storage and OPFS
+- [ ] Official provider adapter plugins (Cloudflare KV, Firebase, Supabase, etc.) built on the public `StorageAdapter` contract
+- [ ] Thin wrappers for yup/superstruct/typebox/typia (no native Standard Schema)

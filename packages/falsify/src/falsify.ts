@@ -1,19 +1,26 @@
-import type { Args, TruthyFalsy } from './index.d.js'
+import type { Args, TruthyFalsy } from './types.js'
 
 /**
- * This function checks if a value is falsy or truthy.
- * @typedef {'Truthy'| 'Falsy'} TruthyFalsy
- * @typedef {number | Function | symbol | string | boolean | undefined | null | Array<unknown> | object | bigint | Map<string, unknown> | Set<unknown> | Date} Args
- * @param {Args} args
- * @returns {TruthyFalsy}
- * @default 'Truthy'
+ * Checks whether a value counts as falsy, returning `'Falsy'` or `'Truthy'`.
+ *
+ * Empty values (`0`, `0n`, `''`, `false`, `null`, `undefined`, `[]`, `{}`)
+ * and arrays/objects whose items are all falsy return `'Falsy'`;
+ * everything else (including `NaN`, functions, and symbols) returns `'Truthy'`.
+ *
+ * @param args - Value to classify.
+ * @returns `'Falsy'` or `'Truthy'`.
+ * @example
+ * ```ts
+ * isFalsy([]) // 'Falsy'
+ * isFalsy([1]) // 'Truthy'
+ * ```
  */
 export function isFalsy(args: Args): TruthyFalsy {
   if (typeof args === 'number') {
     if ((args === 0 || !Number(args)) && !Number.isNaN(args)) return 'Falsy'
   }
   if (typeof args === 'bigint') {
-    if ((args === 0n || !Number(args)) && !Number.isNaN(args)) return 'Falsy'
+    if (args === 0n) return 'Falsy'
   }
   if (typeof args === 'function') {
     if (args.toString() === '') return 'Falsy'

@@ -1,0 +1,48 @@
+---
+title: "@useful-libs/case-convert"
+description: "Tiny utilities to convert strings between `camelCase`, `PascalCase`, `snake_case`, `kebab-case` and `CONSTANT_CASE`."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny utilities to convert strings between `camelCase`, `PascalCase`, `snake_case`, `kebab-case` and `CONSTANT_CASE`.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/case-convert" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/case-convert" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { toCamel, toSnake, convertCase } from '@useful-libs/case-convert'
+
+toCamel('foo-bar_baz qux') // 'fooBarBazQux'
+toSnake('FooBar') // 'foo_bar'
+convertCase('foo bar', 'kebab') // 'foo-bar'
+```
+
+## 📚 API Reference
+
+| Function | Signature | Description |
+|---|---|---|
+| `toCamel` | `(text: string): string` | Converts to `camelCase`. |
+| `toPascal` | `(text: string): string` | Converts to `PascalCase`. |
+| `toSnake` | `(text: string): string` | Converts to `snake_case`. |
+| `toKebab` | `(text: string): string` | Converts to `kebab-case`. |
+| `toConstant` | `(text: string): string` | Converts to `CONSTANT_CASE`. |
+| `convertCase` | `(text: string, style: CaseStyle): string` | Converts to the given style. |
+
+Word boundaries are detected across separators (`-`, `_`, spaces) and camel humps, including acronyms (`HTMLParser` → `htmlParser`).
+
+### `CaseStyle` 🧾
+
+`'camel' | 'pascal' | 'snake' | 'kebab' | 'constant'`

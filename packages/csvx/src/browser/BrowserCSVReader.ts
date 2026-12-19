@@ -2,7 +2,10 @@ import { CSVTable } from '../core/CSVTable.js'
 
 export class BrowserCSVReader {
   /**
-   * @param file
+   * Reads a user-picked file as a CSV table (browser only).
+   *
+   * @param file - File selected via `<input type="file">` or drag-and-drop.
+   * @returns A promise resolving to the parsed {@link CSVTable}.
    */
   static read(file: File): Promise<CSVTable> {
     return new Promise((resolve, reject) => {

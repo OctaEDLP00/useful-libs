@@ -1,0 +1,116 @@
+---
+title: "@useful-libs/types"
+description: "TypeScript utility types: prettify, merge, dot-paths, branding, type filters and exclusive unions"
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+TypeScript utility types: prettify, merge, dot-paths, branding, type filters and exclusive-union helpers. Types only — zero runtime code, zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/types" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/types" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main types and use them:
+
+```ts
+import type { Merge, Path, PathType, Brand, RequireExactlyOne } from '@useful-libs/types'
+
+// U wins on conflicting keys
+type Config = Merge<{ port: number; host: string }, { host: 'localhost' }>
+// { port: number; host: 'localhost' }
+
+// Dot-separated paths of a nested object
+type User = { id: string; profile: { name: string; age: number } }
+type UserPath = Path<User>
+// 'id' | 'profile' | 'profile.name' | 'profile.age'
+
+type Age = PathType<User, 'profile.age'> // number
+
+// Nominal typing (brands)
+type UserId = Brand<string, 'UserId'>
+
+// Exactly one of the keys
+type Render = RequireExactlyOne<{ light?: true; dark?: true }>
+```
+
+Nothing runs at runtime: the package compiles to an empty module. Always import with `import type`.
+
+## 📚 API Reference
+
+### Object & merge 🧱
+
+| Type | Description |
+|---|---|
+| `Prettify<T>` | Flattens an intersection into a single object type (readable tooltips). |
+| `Merge<T, U>` | `Omit<T, keyof U> & U` prettified — keys of `U` win. |
+| `MergeAll<T>` | Merges a tuple of objects left to right (later elements win). |
+| `MergeAllWith<T, U>` | Like `MergeAll`, with `U` as the highest-precedence layer. |
+| `MergeAllWithDefault<T, U>` | Same shape as `MergeAllWith`; returns `U` for an empty tuple. |
+
+### Paths 🛤️
+
+| Type | Description |
+|---|---|
+| `Path<T>` | Union of every dot-separated path in a nested object. |
+| `PathType<T, P>` | Value type at the dot path `P` of `T`. |
+
+### Branding & key helpers 🔖
+
+| Type | Description |
+|---|---|
+| `Brand<T, S>` | Nominal typing: `T` intersected with a unique symbol keyed by `S`. |
+| `WithRequired<T, K>` | `T` with the keys `K` forced to required. |
+| `ValueOf<T>` | Union of every value of a record. |
+
+### Type filters 🎯
+
+| Type | Description |
+|---|---|
+| `OmitedByType<T, ValueType>` | Drops every key whose value matches `ValueType`. |
+| `PickedByType<T, ValueType>` | Keeps only the keys whose value matches `ValueType`. |
+| `DataOnly<T>` | Recursively removes functions; `Date`/`RegExp`/`Error` are kept as-is. |
+
+### Exclusive unions 🎚️
+
+| Type | Description |
+|---|---|
+| `ExclusiveUnion<T>` | Union where exactly one key of `T` is set and the rest are `never`. |
+| `RequireAtLeastOne<T>` | Union requiring at least one key; the others stay optional. |
+| `RequireExactlyOne<T>` | Like `RequireAtLeastOne`, but only one key may be set. |
+
+## 🧪 Examples
+
+```ts
+import type { DataOnly, PickedByType, Path } from '@useful-libs/types'
+
+// Persistable shape: strip every method, keep Date intact
+interface Doc {
+  id: string
+  createdAt: Date
+  render(): string
+}
+type Persistable = DataOnly<Doc> // { id: string; createdAt: Date }
+
+// Only function-valued keys
+type Handlers = PickedByType<Doc, () => void> // { render(): string }
+
+// Autocomplete-friendly keys of a form object
+type Form = { email: string; password: string; remember: boolean }
+type Field = Path<Form> // 'email' | 'password' | 'remember'
+```
+
+## ❗ Notes
+
+- `Brand` relies on the exported `_: unique symbol`. It exists only in the type space — nothing is emitted at runtime.
+- Avoid arrays inside `Path<T>`: array members (`push`, `length`, …) are object keys too, so the union gets noisy. Use `Path` on plain nested objects.
+- The suite is type-level: `tests/types.test-d.ts` is checked by `tsc` through vitest's typecheck mode.

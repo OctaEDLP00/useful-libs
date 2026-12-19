@@ -1,203 +1,78 @@
-<details>
-<summary>Quick navigation 🌍</summary>
+# @useful-libs/intl
 
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [API](#api)
-  - [formatCurrency](#formatcurrency)
-  - [formatDate](#formatdate)
-- [Types (exhaustive)](#types-exhaustive)
-- [Examples](#examples)
-- [Notes & compatibility](#notes--compatibility)
-- [Testing](#testing)
-- [Contributing](#contributing)
-- [License](#license)
+Thin wrappers around native `Intl` APIs for currency, date, list, relative-time, and duration formatting.
 
-</details>
+## Install
 
-# @useful-libs/intl 💱
-
-Tiny, focused wrappers around the native `Intl` APIs to simplify common formatting tasks (currency and dates). Lightweight, zero-dependency, and ship with TypeScript types.
-
-<a id="installation"></a>
-## ⚙️ Installation
-
-Use your package manager of choice:
-
-```/dev/null/install.sh#L1-6
-# npm
+```bash
 npm install @useful-libs/intl
-
-# pnpm
 pnpm add @useful-libs/intl
-
-# yarn
-yarn add @useful-libs/intl
 ```
 
-> [!NOTE]
-> This package is ESM-first. Make sure your runtime/bundler configuration supports ES modules (or transpile accordingly).
+## Usage
 
-<a id="quick-start"></a>
-## 🚀 Quick start
+```ts
+import { formatCurrency, formatDate, formatList, formatRelativeTime, formatDuration } from '@useful-libs/intl'
 
-Basic usage examples are shown below. All helpers are pure wrappers over `Intl` and return formatted strings.
+formatCurrency({ value: 1234.5, locales: 'es-ES', currency: 'EUR' })
+// "1234,50 €" (exact output depends on the runtime ICU data)
 
-```useful-libs/packages/intl/src/format.ts#L1-80
-import { formatCurrency, formatDate } from '@useful-libs/intl'
+formatDate({
+  value: new Date('2020-05-01T00:00:00Z'),
+  locales: 'en-GB',
+  options: { year: 'numeric', month: 'short', day: '2-digit' },
+}) // "01 May 2020" (exact output depends on time zone / ICU data)
 
-console.log(formatCurrency({ value: 1234.5, locale: 'es-ES', currency: 'EUR' }))
-console.log(formatDate({ value: new Date(), locale: 'en-US' }))
+formatList({ 
+  list: ['apples', 'oranges', 'bananas'],
+  locales: 'en-US' 
+}) // "apples, oranges, and bananas"
+
+formatRelativeTime({ 
+  value: -1, 
+  unit: 'day', 
+  locales: 'en-US' 
+}) // "yesterday"
+
+formatDuration({ 
+  duration: { 
+    hours: 1, 
+    minutes: 30 
+  }, 
+  locales: 'en-US'
+}) // "1 hr. 30 min." (requires `Intl.DurationFormat` in the runtime)
 ```
 
-<a id="api"></a>
-## 📚 API
+Invalid locale tags fall back to `'en-US'` instead of throwing (`RangeError`-safe).
 
-The package provides two main helpers:
+## API
 
-- `formatCurrency(args)` — format numeric values as currency.
-- `formatDate(args)` — format Date values using `Intl.DateTimeFormat`.
+| Function | Signature | Description |
+|---|---|---|
+| `formatCurrency` | `formatCurrency({ value, locales?, currency, options? }): string` | `Intl.NumberFormat` wrapper with `style: 'currency'` |
+| `formatDate` | `formatDate({ value, locales?, options? }): string` | `Intl.DateTimeFormat` wrapper |
+| `formatList` | `formatList({ list, locales?, options? }): string` | `Intl.ListFormat` wrapper |
+| `formatRelativeTime` | `formatRelativeTime({ value, unit, locales?, options? }): string` | `Intl.RelativeTimeFormat` wrapper |
+| `formatDuration` | `formatDuration({ duration, locales?, options? }): string` | `Intl.DurationFormat` wrapper (throws if unsupported) |
+| `formatters` | `{ formatCurrency, formatDate, formatList, formatRelativeTime, formatDuration }` | Object bundling all five formatters |
 
-Both functions accept a small configuration object and return a localized string.
+### Options
 
-<a id="formatcurrency"></a>
-### formatCurrency({ value, locale?, currency, options? }) → string
+- `formatCurrency({ value: number, locales?: Locale, currency: CurrencyCode, options?: Omit<Intl.NumberFormatOptions, 'currency' | 'style'> })`
+  - `locales` defaults to `'en-US'`, `currency` defaults to `'USD'`.
+- `formatDate({ value: Date, locales?: Locale, options?: Intl.DateTimeFormatOptions })`
+  - `locales` defaults to `'en-US'`.
+- `formatList({ list: Iterable<string>, locales?: Locale, options?: Intl.ListFormatOptions })`
+  - `locales` defaults to `'en-US'`.
+- `formatRelativeTime({ value: number, unit: Intl.RelativeTimeFormatUnit, locales?: Locale, options?: Intl.RelativeTimeFormatOptions })`
+  - `locales` defaults to `'en-US'`.
+- `formatDuration({ duration: Partial<Record<DurationFormatUnit, number>>, locales?: Locale, options?: DurationFormatOptions })`
+  - `locales` defaults to `'en-US'`. Throws `Error('Intl.DurationFormat is not supported in this runtime')` when the runtime lacks `Intl.DurationFormat`.
+- `DurationFormatOptions`: `{ style?: 'long' | 'short' | 'narrow' | 'digital', years/months/weeks/days/hours/minutes/seconds?: 'long' | 'short' | 'narrow' | 'numeric' | '2-digit', milliseconds/microseconds/nanoseconds?: 'long' | 'short' | 'narrow', fractionalDigits?: number, localeMatcher?: 'lookup' | 'best fit', numberingSystem?: string }`
+- `DurationFormatUnit`: `'years' | 'months' | 'weeks' | 'days' | 'hours' | 'minutes' | 'seconds' | 'milliseconds' | 'microseconds' | 'nanoseconds'`
+- `Locale`: union of supported locale tags (e.g. `'en-US'`, `'es-ES'`, `'fr-FR'` — see `src/const.ts` `LOCALES`).
+- `CurrencyCode`: union of ISO currency codes (e.g. `'USD'`, `'EUR'` — see `src/const.ts` `CURRENCY_CODES`).
 
-Description: Wraps `Intl.NumberFormat` for currency formatting.
-
-Signature summary:
-- `formatCurrency({ value: number, locale?: Locale, currency: CurrencyCode, options?: NumberFormatOptions }): string`
-
-```useful-libs/packages/intl/src/format.ts#L1-40
-const s = formatCurrency({
-  value: 1000,
-  locale: 'de-DE',
-  currency: 'EUR'
-})
-console.log(s) // e.g. "1.000,00 €"
-```
-
-<a id="formatdate"></a>
-### formatDate({ value, locale?, options? }) → string
-
-Description: Wraps `Intl.DateTimeFormat` for date/time formatting.
-
-Signature summary:
-- `formatDate({ value: Date, locale?: Locale, options?: DateTimeFormatOptions }): string`
-
-```useful-libs/packages/intl/src/format.ts#L40-80
-const d = formatDate({
-  value: new Date('2020-05-01T12:00:00Z'),
-  locale: 'en-GB',
-  options: { year: 'numeric', month: 'short', day: '2-digit' }
-})
-console.log(d) // e.g. "01 May 2020"
-```
-
-<a id="types-exhaustive"></a>
-## 🧾 Types (exhaustive)
-
-Types are declared in `src/index.d.ts`. The section below summarizes important exported types and options you can pass to the helpers.
-
-```useful-libs/packages/intl/src/index.d.ts#L1-200
-export {
-  NumberFormatOptions,
-  DateTimeFormatOptions,
-  NumberFormatOptionsStyle,
-  NumberFormatOptionsCurrencyDisplay,
-  NumberFormatOptionsUseGrouping,
-  DateTimeStyle,
-  Locale,
-  CurrencyCode,
-}
-```
-
-Key types (condensed):
-
-| Type | Description |
-|---|---|
-| `NumberFormatOptions` | Options compatible with `Intl.NumberFormat` (style, currency, minimum/maximum digits, grouping, rounding, etc.) |
-| `DateTimeFormatOptions` | Options for `Intl.DateTimeFormat` (year, month, day, hour, minute, second, dateStyle/timeStyle, timezone, etc.) |
-| `Locale` | Union type of supported locale string constants used in the package (from internal `LOCALES` map) |
-| `CurrencyCode` | Union type of supported currency ISO codes (from internal `CURRENCY_CODES`) |
-
-Example: the `formatCurrency` function expects an object with:
-- `value: number` (required)
-- `locale?: Locale` (optional, default `'en-US'`)
-- `currency: CurrencyCode` (required)
-- `options?: NumberFormatOptions` (optional)
-
-> [!TIP]
-> If you use TypeScript, import the types from the package's types file (they are exported in `src/index.d.ts`) for better IDE/autocomplete support.
-
-<a id="examples"></a>
-## ✨ Examples
-
-Formatting currency:
-
-```useful-libs/packages/intl/src/format.ts#L1-40
-import { formatCurrency } from '@useful-libs/intl'
-
-console.log(formatCurrency({ value: 1234.5, locale: 'en-US', currency: 'USD' })) // $1,234.50
-console.log(formatCurrency({ value: 1234.5, locale: 'de-DE', currency: 'EUR' })) // 1.234,50 €
-```
-
-Formatting dates:
-
-```useful-libs/packages/intl/src/format.ts#L40-80
-import { formatDate } from '@useful-libs/intl'
-
-console.log(formatDate({ value: new Date(), locale: 'es-ES' }))
-console.log(formatDate({ value: new Date(), locale: 'en-GB', options: { year: 'numeric', month: 'short', day: '2-digit' } }))
-```
-
-<a id="notes--compatibility"></a>
-## ⚠️ Notes & compatibility
-
-> [!NOTE]
-> The helpers are thin wrappers — they create an `Intl` formatter per call and return the formatted result. This keeps the API simple and side-effect free.
-
-> [!WARNING]
-> In Node.js, available ICU locale data depends on how Node was built. Some Node builds include only a small subset of locales. If you need wide locale coverage, use a Node build with full ICU support or provide the full ICU data (e.g., `full-icu`).
-
-> [!CAUTION]
-> Passing invalid `locale` or `currency` values will cause the underlying `Intl` constructors to throw. Validate inputs in user-facing code if necessary.
-
-> [!TIP]
-> For repeated formatting of many values in hot code paths, consider reusing a created `Intl.NumberFormat` / `Intl.DateTimeFormat` instance rather than calling the helper repeatedly (the helper creates formatters per call for simplicity).
-
-<a id="testing"></a>
-## 🧪 Testing
-
-Package tests (if included) use the monorepo test runner. From the package root you can run:
-
-```/dev/null/test.sh#L1-3
-# example (run in repo or use your monorepo scripts)
-pnpm test
-# or
-npm test
-```
-
-> [!NOTE]
-> When writing tests around locales, keep in mind Node's ICU data—tests depending on localized outputs may behave differently on Node builds with limited locales.
-
-<a id="contributing"></a>
-## 🤝 Contributing
-
-Contributions are welcome. If you plan to add features or update types:
-
-- Fork the repository and create a branch.
-- Add/modify tests for new behavior.
-- Keep changes small and focused; add README updates when behavior changes.
-- Open a PR with a clear description.
-
-> [!IMPORTANT]
-> If you add locale/currency constants to the package, update `src/index.d.ts` to keep types in sync.
-
-<a id="license"></a>
-## 📄 License
+## License
 
 MIT
-
-> [!TIP]
-> If you want this README translated to another language or to include runnable HTML/Node examples, tell me which format you prefer and I can add them.

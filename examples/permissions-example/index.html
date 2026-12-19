@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>permissions-example</title>
+  </head>
+  <body>
+    <main id="app">
+      <h1>permissions-example</h1>
+      <p>
+        Query and observe browser permissions with
+        <code>@useful-libs/permissions</code>. Nothing here prompts unless you click
+        <em>Request notifications</em>.
+      </p>
+
+      <p>
+        Secure context: <strong id="secure-context">unknown</strong> ·
+        <span id="quirks"></span>
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Supported</th>
+            <th>State</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="permissions"></tbody>
+      </table>
+
+      <section>
+        <h2>Actions</h2>
+        <button
+          id="refresh"
+          type="button"
+        >
+          Refresh
+        </button>
+        <button
+          id="request-notifications"
+          type="button"
+        >
+          Request notifications
+        </button>
+        <button
+          id="watch-geolocation"
+          type="button"
+        >
+          Watch geolocation
+        </button>
+
+        <h2>Log</h2>
+        <pre id="log"></pre>
+      </section>
+    </main>
+    <script
+      type="module"
+      src="/src/main.ts"
+    ></script>
+  </body>
+</html>

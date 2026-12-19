@@ -7,3 +7,5 @@ package-lock.json
 node_modules
 .trash
 _trash
+*.mdx
+*.md

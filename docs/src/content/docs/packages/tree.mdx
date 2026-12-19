@@ -1,0 +1,58 @@
+---
+title: "@useful-libs/tree"
+description: "Tiny generic tree utilities: navigation, traversal, search and transformation. Domain-agnostic \u2014 the structure belongs to `TreeNode`, your data stays untouched in `value`. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny generic tree utilities: navigation, traversal, search and transformation. Domain-agnostic — the structure belongs to `TreeNode`, your data stays untouched in `value`. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/tree" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/tree" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { tree } from '@useful-libs/tree'
+
+const root = tree.node('root')
+const child = tree.node('child')
+root.add(child)
+
+tree.find(root, n => n.value === 'child') // child
+tree.path(child) // [root, child]
+tree.map(root, n => n.value.length) // TreeNode<number>
+```
+
+## 📚 API Reference
+
+| Export | Signature | Description |
+|---|---|---|
+| `TreeNode` | `class TreeNode<T>` | Node with `value`, `parent`, `children`, `add`/`remove`/`find`, `isRoot`/`isLeaf`/`hasChildren`. |
+| `tree.node` | `(value: T) => TreeNode<T>` | Creates a bare node. |
+| `tree.create` | `(input: TreeInput<T>) => TreeNode<T>` | Builds nested literals with wired parents. |
+| `tree.find` | `(root, predicate) => TreeNode<T> \| undefined` | First match, depth-first. |
+| `tree.findAll` | `(root, predicate) => TreeNode<T>[]` | Every match, depth-first. |
+| `tree.children` | `(node) => TreeNode<T>[]` | Direct children. |
+| `tree.parent` | `(node) => TreeNode<T> \| undefined` | Direct parent (`undefined` for roots). |
+| `tree.ancestors` | `(node) => TreeNode<T>[]` | Ancestors root-first (excluding self). |
+| `tree.descendants` | `(node) => TreeNode<T>[]` | Descendants depth-first (excluding self). |
+| `tree.path` | `(node) => TreeNode<T>[]` | Root-to-node path, inclusive. |
+| `tree.walk` | `(node, callback) => void` | Depth-first pre-order visit. |
+| `tree.map` | `(node, mapper) => TreeNode<U>` | Rebuilds structure with mapped values. |
+
+Standalone functions (`createNode`, `findNode`, …) are also exported; the `tree` namespace groups them. `add` detaches from previous parents (a node never has two parents); identity is the instance, not the value.
+
+### Types 🧾
+
+`TreeInput<T>`, `TreePredicate<T>`, `TreeMapper<T, U>`, `TreeWalker<T>`.

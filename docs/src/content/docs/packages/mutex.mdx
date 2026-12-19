@@ -1,0 +1,45 @@
+---
+title: "@useful-libs/mutex"
+description: "Tiny async mutex with FIFO fairness, acquire timeouts and a `runExclusive` helper. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny async mutex with FIFO fairness, acquire timeouts and a `runExclusive` helper. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/mutex" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/mutex" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { Mutex } from '@useful-libs/mutex'
+
+const mutex = new Mutex()
+await mutex.runExclusive(() => writeFile(path, data))
+
+const release = await mutex.acquire(1000)
+try {
+  // critical section
+} finally {
+  release()
+}
+```
+
+## 📚 API Reference
+
+| Member | Signature | Description |
+|---|---|---|
+| `acquire` | `(timeoutMs?: number) => Promise<() => void>` | Waits in FIFO order; rejects past the deadline (timed-out waiters leave the queue, the owner keeps the lock). Releasers are idempotent. |
+| `runExclusive` | `<T>(fn: () => T \| Promise<T>) => Promise<T>` | Runs with the lock held, always releasing (rethrows errors). |
+| `isLocked` | `boolean` | Whether the lock is currently held. |

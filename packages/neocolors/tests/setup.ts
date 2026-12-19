@@ -2,5 +2,5 @@
 import { afterEach } from 'vitest'
 
 afterEach(() => {
-  delete (process as any).env.NO_COLOR
+  delete process.env['NO_COLOR']
 })

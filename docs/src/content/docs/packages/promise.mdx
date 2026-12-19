@@ -1,0 +1,44 @@
+---
+title: "@useful-libs/promise"
+description: "Tiny promise helpers: externally settled `deferred`, `timeout` with timer cleanup, and an `isPromise` guard. Zero dependencies."
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny promise helpers: externally settled `deferred`, `timeout` with timer cleanup, and an `isPromise` guard. Zero dependencies.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/promise" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/promise" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { deferred, timeout, isPromise } from '@useful-libs/promise'
+
+const d = deferred<string>()
+d.resolve('hi')
+await d.promise // 'hi'
+
+await timeout(fetch('/api'), 5000) // throws TimeoutError past deadline
+isPromise(fetch('/api')) // true
+```
+
+## 📚 API Reference
+
+| Export | Signature | Description |
+|---|---|---|
+| `deferred` | `<T>() => Deferred<T>` | `{ promise, resolve, reject }` settled from outside. |
+| `timeout` | `(promise, ms, message?) => Promise<T>` | Races against a deadline (clears the timer either way); throws `TimeoutError`. |
+| `isPromise` | `(value: unknown) => value is Promise<unknown>` | True for promises and thenables. |
+| `TimeoutError` | `class extends Error` | Thrown by `timeout` (`name: 'TimeoutError'`). |
+| `Deferred` | type | `{ promise, resolve, reject }`. |

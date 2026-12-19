@@ -1,3 +1,9 @@
+/**
+ * @module @useful-libs/date
+ *
+ * Extended Date class with locale formatting and string formatting.
+ */
+
 export * from './src/date.js'
-export * from './src/types.js'
-export type * from './src/index.d.js'
+export * from './src/const.js'
+export type * from './src/types.js'

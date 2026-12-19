@@ -1,6 +1,9 @@
 import { URLParserError } from './errors/URLParserError.js'
 import type { URLParams, MatchPathResult, NormalizeOptions } from './types/main.js'
 
+/**
+ * Mutable URL parser and manipulator wrapping the native `URL`.
+ */
 class URLManager {
   private urlInstance: URL
 
@@ -11,10 +14,54 @@ class URLManager {
    */
   constructor(url: string | URL) {
     try {
-      this.urlInstance = typeof url === 'string' ? new URL(url) : url
+      this.urlInstance = !this.isInstanceURL(url) ? new URL(url) : url
     } catch {
       throw new URLParserError(`The URL entered is incorrect: ${url}`)
     }
+  }
+
+  private isInstanceURL(url: unknown): url is URL {
+    return typeof url !== 'string' && url instanceof URL
+  }
+
+  /**
+   * Returns the protocol without the trailing colon (e.g. `'https'`).
+   * @returns The protocol.
+   */
+  public getProtocol(): string {
+    return this.urlInstance.protocol.replace(':', '')
+  }
+
+  /**
+   * Returns the hostname without port (e.g. `'example.com'`).
+   * @returns The hostname.
+   */
+  public getHostname(): string {
+    return this.urlInstance.hostname
+  }
+
+  /**
+   * Returns the explicit port, or `''` when the URL uses the default port.
+   * @returns The port string.
+   */
+  public getPort(): string {
+    return this.urlInstance.port
+  }
+
+  /**
+   * Returns the pathname (e.g. `'/path'`).
+   * @returns The pathname.
+   */
+  public getPath(): string {
+    return this.urlInstance.pathname
+  }
+
+  /**
+   * Returns the fragment without the leading `#`, or `''` when absent.
+   * @returns The hash fragment.
+   */
+  public getHash(): string {
+    return this.urlInstance.hash.replace('#', '')
   }
 
   /**
@@ -26,13 +73,22 @@ class URLManager {
   }
 
   /**
-   * Updates or deletes multiple parameters.
-   * @param {URLParams} params - The parameters to update.
-   * @returns {URLManager} The instance for chaining.
+   * Returns the value of a single query parameter.
+   * @param key - The parameter name.
+   * @returns The value, or `null` when absent.
+   */
+  public getParam(key: string): string | null {
+    return this.urlInstance.searchParams.get(key) ?? null
+  }
+
+  /**
+   * Updates or deletes multiple parameters (`null`/`undefined` deletes the key).
+   * @param params - The parameters to update.
+   * @returns This instance for chaining.
    */
   public setParams(params: URLParams): this {
     Object.entries(params).forEach(([key, value]) => {
-      if (value === null || value === undefined) {
+      if (value == null) {
         this.urlInstance.searchParams.delete(key)
       } else {
         this.urlInstance.searchParams.set(key, String(value))
@@ -42,10 +98,10 @@ class URLManager {
   }
 
   /**
-   * Toggles a parameter between two states or removes it if it exists.
-   * @param {string} key - The parameter key.
-   * @param {string} value - The value to toggle.
-   * @returns {URLManager}
+   * Toggles a parameter: removes it when it already equals `value`, otherwise sets it.
+   * @param key - The parameter key.
+   * @param value - The value to toggle.
+   * @returns This instance for chaining.
    */
   public toggleParam(key: string, value: string): this {
     if (this.urlInstance.searchParams.get(key) === value) {
@@ -57,16 +113,26 @@ class URLManager {
   }
 
   /**
-   * Checks if the URL is secure (HTTPS).
-   * @returns {boolean}
+   * Removes a single query parameter.
+   * @param key - The parameter name to delete.
+   * @returns This instance for chaining.
    */
-  public isSecure(): boolean {
-    return this.urlInstance.protocol === 'https'
+  public removeParam(key: string): this {
+    this.urlInstance.searchParams.delete(key)
+    return this
   }
 
   /**
-   * Clears common tracking parameters (UTM).
-   * @returns {URLManager}
+   * Checks if the URL uses HTTPS.
+   * @returns `true` when the protocol is `https:`.
+   */
+  public isSecure(): boolean {
+    return this.urlInstance.protocol === 'https:'
+  }
+
+  /**
+   * Removes common tracking parameters (`utm_*`, `fbclid`, `gclid`).
+   * @returns This instance for chaining.
    */
   public clearTracking(): this {
     const trackingParams = [
@@ -83,9 +149,9 @@ class URLManager {
   }
 
   /**
-   * Normalizes the URL based on provided options.
-   * @param {NormalizeOptions} options
-   * @returns {URLManager}
+   * Normalizes the URL (lowercase, `www.` removal, trailing-slash handling).
+   * @param options - Normalization flags; see {@link NormalizeOptions}.
+   * @returns This instance for chaining.
    */
   public normalize(options: NormalizeOptions = {}): this {
     const { removeWWW = true, trailingSlash = false, lowercase = true } = options
@@ -112,10 +178,10 @@ class URLManager {
   }
 
   /**
-   * Gets a specific param as a number.
-   * @param {string} key
-   * @param {number} defaultValue
-   * @returns {number}
+   * Gets a query parameter as a number, falling back when missing or non-numeric.
+   * @param key - The parameter name.
+   * @param defaultValue - Fallback value (default: `0`).
+   * @returns The parsed number or `defaultValue`.
    */
   public getNumericParam(key: string, defaultValue: number = 0): number {
     const value = this.urlInstance.searchParams.get(key)
@@ -126,9 +192,9 @@ class URLManager {
   }
 
   /**
-   * Checks if the URL belongs to the same domain as the provided base.
-   * @param {string} baseDomain - e.g., 'google.com'
-   * @returns {boolean}
+   * Checks if the hostname equals `baseDomain` or one of its subdomains.
+   * @param baseDomain - Base domain to compare against (e.g. `'example.com'`).
+   * @returns `true` when internal.
    */
   public isInternal(baseDomain: string): boolean {
     return (
@@ -138,8 +204,8 @@ class URLManager {
   }
 
   /**
-   * Extracts the root domain (e.g., sub.example.com -> example.com).
-   * @returns {string}
+   * Extracts the root domain (last two labels, e.g. `sub.example.com` to `example.com`).
+   * @returns The root domain.
    */
   public getDomain(): string {
     const parts = this.urlInstance.hostname.split('.')
@@ -148,11 +214,11 @@ class URLManager {
   }
 
   /**
-   * Static utility to join path segments reliably.
-   * @param {...string[]} segments
-   * @returns {string}
+   * Joins path segments with single slashes and no trailing slash.
+   * @param segments - Path pieces to join.
+   * @returns The joined path.
    */
-  public static joinPath(...segments: string[]): string {
+  public static joinPath(...segments: Array<string>): string {
     return segments
       .join('/')
       .replace(/\/+/g, '/') // Remove double slashes
@@ -161,9 +227,9 @@ class URLManager {
   }
 
   /**
-   * Matches the current URL pathname against a pattern (e.g., /user/:id).
-   * @param {string} pattern
-   * @returns {MatchPathResult}
+   * Matches the pathname against a pattern with `:param` segments.
+   * @param pattern - Pattern to match (e.g. `'/user/:id'`).
+   * @returns Whether it matched plus captured params; see {@link MatchPathResult}.
    */
   public matchPath(pattern: string): MatchPathResult {
     const path = this.urlInstance.pathname
@@ -187,8 +253,8 @@ class URLManager {
   }
 
   /**
-   * Returns the final URL as a string.
-   * @returns {string}
+   * Returns the full URL as a string.
+   * @returns The serialized URL.
    */
   public toString(): string {
     return this.urlInstance.toString()

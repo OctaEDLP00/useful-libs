@@ -1,0 +1,38 @@
+---
+title: '@useful-libs/assert'
+description: 'Tiny assertion helpers with descriptive messages for tests and runtime checks. Assertion functions narrow types on success.'
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+
+Tiny assertion helpers with descriptive messages for tests and runtime checks. Assertion functions narrow types on success.
+
+## 🚀 Installation
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+    <Code code="npm install @useful-libs/assert" lang="bash" />
+  </TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm add @useful-libs/assert" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## ⚡ Quick Start
+
+Import the main exports and use them:
+
+```ts
+import { assert, assertDefined } from '@useful-libs/assert'
+
+assert(user != null, 'user must exist')
+const name = assertDefined(process.env.NAME) // string, throws when missing
+```
+
+## 📚 API Reference
+
+| Export           | Signature                                                            | Description                                                                   |
+| ---------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `assert`         | `(condition: unknown, message?: string) => asserts condition`        | Throws `AssertionError` when falsy. Default message `'Assertion failed'`.     |
+| `assertDefined`  | `<T>(value: T, message?: string) => asserts value is NonNullable<T>` | Throws when `null`/`undefined`. Default message `'Expected a defined value'`. |
+| `AssertionError` | `class extends Error`                                                | Thrown on failed assertions (`name: 'AssertionError'`).                       |
