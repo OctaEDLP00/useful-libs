@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { createStorage } from '../index.js'
-import { z } from '../src/integrations/zod.js'
-import { v } from '../src/integrations/valibot.js'
-import { type } from '../src/integrations/arktype.js'
+import { z } from '../zod.js'
+import * as v from '../valibot.js'
+import { type } from '../arktype.js'
 
 describe('zod integration', () => {
   const UserSchema = z.object({ name: z.string() })

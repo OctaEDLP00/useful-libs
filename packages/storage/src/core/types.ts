@@ -23,7 +23,7 @@ export interface StandardSchemaIssue {
 
 /** Success/failure outcome of a schema validation. */
 export type StandardSchemaOutcome<V = unknown> =
-  { value: V } | { issues: Array<StandardSchemaIssue> }
+  { value: V } | { issues: ReadonlyArray<StandardSchemaIssue> }
 
 /**Array<>
  * Minimal Standard Schema (`StandardSchemaV1`) shape consumed by the core.
