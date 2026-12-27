@@ -1,9 +1,18 @@
 /**
  * @module @useful-libs/storage/zod
  *
- * Optional Zod integration entry. Re-exports the implementation in
- * `./src/integrations/zod.js` so the published `./zod.js` artifact
- * lands at the package root, matching the `./zod` export subpath.
+ * Optional Zod integration for `@useful-libs/storage`.
+ *
+ * Zod v4 implements Standard Schema natively, so its schemas work
+ * directly in `schemas`/`define` — this subpath is a convenience
+ * re-export keeping imports in one place.
+ *
+ * @example
+ * ```ts
+ * import { createStorage } from '@useful-libs/storage'
+ * import { z } from '@useful-libs/storage/zod'
+ *
+ * const storage = createStorage({ schemas: { user: z.object({ name: z.string() }) } })
+ * ```
  */
-
-export * from './src/integrations/zod.js'
+export * from 'zod'

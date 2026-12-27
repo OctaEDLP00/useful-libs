@@ -1,10 +1,18 @@
 /**
  * @module @useful-libs/storage/arktype
  *
- * Optional ArkType integration entry. Re-exports the implementation in
- * `./src/integrations/arktype.js` so the published `./arktype.js`
- * artifact lands at the package root, matching the `./arktype` export
- * subpath.
+ * Optional ArkType integration for `@useful-libs/storage`.
+ *
+ * ArkType implements Standard Schema natively, so its schemas work
+ * directly in `schemas`/`define` — this subpath is a convenience
+ * re-export keeping imports in one place.
+ *
+ * @example
+ * ```ts
+ * import { createStorage } from '@useful-libs/storage'
+ * import { type } from '@useful-libs/storage/arktype'
+ *
+ * const storage = createStorage({ schemas: { user: type({ name: 'string' }) } })
+ * ```
  */
-
-export * from './src/integrations/arktype.js'
+export * from 'arktype'

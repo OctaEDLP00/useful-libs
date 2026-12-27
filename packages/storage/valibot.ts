@@ -1,10 +1,18 @@
 /**
  * @module @useful-libs/storage/valibot
  *
- * Optional Valibot integration entry. Re-exports the implementation in
- * `./src/integrations/valibot.js` so the published `./valibot.js`
- * artifact lands at the package root, matching the `./valibot` export
- * subpath.
+ * Optional Valibot integration for `@useful-libs/storage`.
+ *
+ * Valibot implements Standard Schema natively, so its schemas work
+ * directly in `schemas`/`define` — this subpath is a convenience
+ * re-export keeping imports in one place.
+ *
+ * @example
+ * ```ts
+ * import { createStorage } from '@useful-libs/storage'
+ * import * as v from '@useful-libs/storage/valibot'
+ *
+ * const storage = createStorage({ schemas: { user: v.object({ name: v.string() }) } })
+ * ```
  */
-
-export * from './src/integrations/valibot.js'
+export * from 'valibot'
