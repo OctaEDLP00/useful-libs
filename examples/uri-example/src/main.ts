@@ -4,11 +4,12 @@ import { URLManager } from '@useful-libs/uri'
 
 const themes = { light: 'github-light', dark: 'github-dark' } as const
 
-const usageSnippet = `import { URLManager } from '@useful-libs/uri'
+const usageSnippet = /* js */`import { URLManager } from '@useful-libs/uri'
 
 const url = new URLManager('https://www.example.com:8080/path?foo=1#section')
 url.getProtocol() // 'https:'
 url.getParam('foo') // '1'
+url.getParams() // '{ foo: 1 }'
 url.setParams({ baz: 'new' })
 url.removeParam('baz')
 url.isSecure() // true
