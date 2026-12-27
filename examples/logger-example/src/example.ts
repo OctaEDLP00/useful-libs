@@ -3,7 +3,10 @@ import { Logger, createPrefix, PREFIXES } from '@useful-libs/logger'
 const logger = Logger.getInstance()
 
 console.log('Available prefixes:', Object.keys(PREFIXES).join(', '))
-console.log(createPrefix('DEMO', 'blue'), 'created a custom prefix')
+logger._log(
+  createPrefix('DEMO', ['blue', 'underline'], ['yellow', 'underline']),
+  'created a custom prefix',
+)
 
 console.log()
 console.log('--- Logging levels ---')

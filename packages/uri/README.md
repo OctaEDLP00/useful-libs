@@ -49,7 +49,7 @@ input cannot be parsed.
 | `getHostname` | `getHostname(): string` | Full hostname (`'sub.example.com'`) |
 | `getPort` | `getPort(): string` | Port (`''` when default) |
 | `getPath` | `getPath(): string` | Pathname (`'/user/42'`) |
-| `getHash` | `getHash(): string` | Fragment without `#` (`''` when absent) |
+| `getHash` | `getHash(replacer?: boolean): string` | Fragment with `#` by default; pass `true` to omit it (`''` when absent) |
 | `getParams` | `getParams(): Record<string, string>` | All search params as a plain object |
 | `getParam` | `getParam(key: string): string \| null` | Single param value or `null` |
 | `getNumericParam` | `getNumericParam(key: string, defaultValue?: number): number` | Param parsed as `number`; `defaultValue` (default `0`) when missing/NaN |
@@ -63,13 +63,19 @@ input cannot be parsed.
 | `setParams` | `setParams(params: URLParams): this` | Set multiple params; `null`/`undefined` deletes the key |
 | `toggleParam` | `toggleParam(key: string, value: string): this` | Delete when the current value matches, otherwise set |
 | `removeParam` | `removeParam(key: string): this` | Delete a single param |
-| `clearTracking` | `clearTracking(): this` | Remove `utm_*`, `fbclid`, `gclid` params |
+| `clearTracking` | `clearTracking(...trackings: string[]): this` | Remove built-in, registered and supplied tracking params |
 | `normalize` | `normalize(options?: NormalizeOptions): this` | Lowercase (`lowercase: true`), remove `www.` (`removeWWW: true`), manage trailing slash (`trailingSlash: false`) |
+
+`addTracking(tracking: string): void` registers a custom parameter name for
+`clearTracking()` to remove.
 
 ```ts
 new URLManager('https://example.com?a=1&b=2').setParams({ a: null }) // deletes `a`
 new URLManager('https://example.com?view=grid').toggleParam('view', 'grid') // deletes `view`
 new URLManager('https://WWW.Example.com/Path/').normalize() // https://example.com/path
+new URLManager('https://example.com#section').getHash() // '#section'
+new URLManager('https://example.com#section').getHash(true) // 'section'
+new URLManager('https://example.com?ref=partner').clearTracking('ref') // removes `ref`
 ```
 
 ### Matchers

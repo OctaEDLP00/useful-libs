@@ -6,6 +6,15 @@ import type { URLParams, MatchPathResult, NormalizeOptions } from './types/main.
  */
 class URLManager {
   private urlInstance: URL
+  private trackingParams: Set<string> = new Set<string>([
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_term',
+    'utm_content',
+    'fbclid',
+    'gclid',
+  ])
 
   /**
    * Initializes the URLManager with a string or URL object.
@@ -21,7 +30,7 @@ class URLManager {
   }
 
   private isInstanceURL(url: unknown): url is URL {
-    return typeof url !== 'string' && url instanceof URL
+    return url instanceof URL
   }
 
   /**
@@ -57,11 +66,12 @@ class URLManager {
   }
 
   /**
-   * Returns the fragment without the leading `#`, or `''` when absent.
+   * Returns the fragment with the leading `#`, or without it when requested.
+   * @param replacer - When true, omits the leading `#`.
    * @returns The hash fragment.
    */
-  public getHash(): string {
-    return this.urlInstance.hash.replace('#', '')
+  public getHash(replacer?: boolean): string {
+    return replacer ? this.urlInstance.hash.replace('#', '') : this.urlInstance.hash
   }
 
   /**
@@ -130,21 +140,29 @@ class URLManager {
     return this.urlInstance.protocol === 'https:'
   }
 
+  /** Registers a custom query parameter for removal by `clearTracking`. */
+  public addTracking(tracking: string) {
+    this.trackingParams.add(tracking)
+  }
+
   /**
-   * Removes common tracking parameters (`utm_*`, `fbclid`, `gclid`).
+   *
+   * @returns {Set<string>} Tracking params
+   */
+  private getTracking(): Set<string> {
+    return this.trackingParams
+  }
+
+  /**
+   * Removes common and custom tracking parameters (`utm_*`, `fbclid`, `gclid`).
+   * @param trackings - Additional tracking parameter names to remove.
    * @returns This instance for chaining.
    */
-  public clearTracking(): this {
-    const trackingParams = [
-      'utm_source',
-      'utm_medium',
-      'utm_campaign',
-      'utm_term',
-      'utm_content',
-      'fbclid',
-      'gclid',
-    ]
-    trackingParams.forEach(param => this.urlInstance.searchParams.delete(param))
+  public clearTracking(...trackings: Array<string>): this {
+    if (trackings) {
+      for (const tracking of trackings) this.addTracking(tracking)
+    }
+    this.getTracking().forEach(param => this.urlInstance.searchParams.delete(param))
     return this
   }
 

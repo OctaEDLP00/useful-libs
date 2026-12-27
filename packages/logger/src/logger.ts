@@ -73,10 +73,10 @@ class Logger {
 
   /**
    * Logs a message at the log level with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display. Defaults to `'log'`.
+   * @param prefix - Optional prefix string to display. Defaults to `'log'`.
    * @param args - Values to log.
    */
-  public _log(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _log(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('log', prefix, args)
   }
 
@@ -90,10 +90,10 @@ class Logger {
 
   /**
    * Logs a message at the warn level with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _warn(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _warn(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('warn', prefix, args)
   }
 
@@ -107,10 +107,10 @@ class Logger {
 
   /**
    * Logs a message at the error level with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _error(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _error(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('error', prefix, args)
   }
 
@@ -124,10 +124,10 @@ class Logger {
 
   /**
    * Logs a message at the debug level with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _debug(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _debug(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('debug', prefix, args)
   }
 
@@ -141,10 +141,10 @@ class Logger {
 
   /**
    * Logs a message at the info level with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _info(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _info(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('info', prefix, args)
   }
 
@@ -158,10 +158,10 @@ class Logger {
 
   /**
    * Logs a message at the trace level with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _trace(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _trace(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('trace', prefix, args)
   }
 
@@ -175,10 +175,10 @@ class Logger {
 
   /**
    * Clears the console with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _clear(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _clear(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('clear', prefix, args)
   }
 
@@ -192,10 +192,10 @@ class Logger {
 
   /**
    * Logs a count label with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _count(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _count(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('count', prefix, args)
   }
 
@@ -209,10 +209,10 @@ class Logger {
 
   /**
    * Logs a count-reset label with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _countReset(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _countReset(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('countReset', prefix, args)
   }
 
@@ -226,10 +226,10 @@ class Logger {
 
   /**
    * Starts a console group with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _group(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _group(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('group', prefix, args)
   }
 
@@ -243,10 +243,10 @@ class Logger {
 
   /**
    * Ends the current console group with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _groupEnd(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _groupEnd(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('groupEnd', prefix, args)
   }
 
@@ -260,10 +260,10 @@ class Logger {
 
   /**
    * Starts a console timer with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _time(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _time(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('time', prefix, args)
   }
 
@@ -277,10 +277,10 @@ class Logger {
 
   /**
    * Stops a console timer with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _timeEnd(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _timeEnd(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('timeEnd', prefix, args)
   }
 
@@ -294,10 +294,10 @@ class Logger {
 
   /**
    * Logs an intermediate timer value with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _timeLog(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _timeLog(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('timeLog', prefix, args)
   }
 
@@ -311,10 +311,10 @@ class Logger {
 
   /**
    * Logs a timestamp marker with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _timeStamp(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _timeStamp(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('timeStamp', prefix, args)
   }
 
@@ -328,10 +328,10 @@ class Logger {
 
   /**
    * Starts console profiling with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _profile(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _profile(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('profile' as keyof Console, prefix, args)
   }
 
@@ -345,10 +345,10 @@ class Logger {
 
   /**
    * Stops console profiling with a custom prefix.
-   * @param prefix - Optional {@link PREFIXES} key to display.
+   * @param prefix - Optional prefix string to display.
    * @param args - Values to log.
    */
-  public _profileEnd(prefix?: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _profileEnd(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('profileEnd' as keyof Console, prefix, args)
   }
 
@@ -362,10 +362,10 @@ class Logger {
 
   /**
    * Inspects a value with `console.dir` and a custom prefix.
-   * @param prefix - {@link PREFIXES} key to display.
+   * @param prefix - Prefix string to display.
    * @param args - Values to log.
    */
-  public _dir(prefix: keyof typeof PREFIXES, ...args: Array<unknown>) {
+  public _dir(prefix?: string, ...args: Array<unknown>) {
     this.printMessage('dir', prefix, args)
   }
 
@@ -397,12 +397,12 @@ class Logger {
   /** Internal method to print a formatted message to the console. */
   private printMessage(
     method: keyof Console,
-    prefix: keyof typeof PREFIXES | undefined,
+    prefix: string | undefined,
     args: Array<unknown>,
   ): void {
     if (!this.enableLogging) return
     const fn = (console[method] as (...args: Array<unknown>) => void) ?? console.log
-    fn(PREFIXES[prefix ?? 'log'], ...args)
+    fn(prefix ?? PREFIXES['log'], ...args)
   }
 }
 

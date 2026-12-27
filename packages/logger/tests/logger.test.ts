@@ -67,4 +67,12 @@ describe('Logger', () => {
     logger._log('info', 'custom prefix message')
     expect(spy).toHaveBeenCalled()
   })
+
+  it('should accept a custom prefix string via underscore method', () => {
+    const spy = vi.spyOn(console, 'log').mockImplementation(() => {})
+    const logger = Logger.getInstance()
+    const prefix = createPrefix('CUSTOM', 'blue')
+    logger._log(prefix, 'custom prefix message')
+    expect(spy).toHaveBeenCalledWith(prefix, 'custom prefix message')
+  })
 })

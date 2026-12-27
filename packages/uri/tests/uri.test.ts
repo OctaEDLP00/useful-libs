@@ -47,6 +47,19 @@ describe('URLManager', () => {
     expect(url.getParams()).toEqual({ q: 'hello' })
   })
 
+  it('should clear registered and supplied tracking params', () => {
+    const url = new URLManager('https://example.com?ref=partner&campaign=spring&q=hello')
+    url.addTracking('ref')
+    url.clearTracking('campaign')
+    expect(url.getParams()).toEqual({ q: 'hello' })
+  })
+
+  it('should return the hash with or without its leading #', () => {
+    const url = new URLManager('https://example.com#section')
+    expect(url.getHash()).toBe('#section')
+    expect(url.getHash(true)).toBe('section')
+  })
+
   it('should normalize URL', () => {
     const url = new URLManager('https://WWW.Example.com/Path/')
     url.normalize({ removeWWW: true, lowercase: true, trailingSlash: false })

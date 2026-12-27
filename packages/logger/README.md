@@ -27,7 +27,7 @@ logger.on()
 logger.toggleLogging = false
 ```
 
-Use underscore variants to pick a different prefix for a single call (first argument is the prefix key):
+Use underscore variants to pick a different prefix for a single call (first argument is a predefined key or a custom prefix string):
 
 ```ts
 logger._info('debug', 'This uses the DEBUG prefix style but the info console method')
@@ -37,10 +37,11 @@ logger._log('warn', 'A log-method message with the WARN prefix')
 Custom prefixes:
 
 ```ts
-import { createPrefix, PREFIXES } from '@useful-libs/logger'
+import { Logger, createPrefix } from '@useful-libs/logger'
 
+const logger = Logger.getInstance()
 const myPrefix = createPrefix('MYAPP', 'magenta')
-console.log(myPrefix, 'hello')
+logger._info(myPrefix, 'hello')
 ```
 
 ## API
@@ -66,7 +67,7 @@ console.log(myPrefix, 'hello')
 | `logger.profile` | `profile(...args: unknown[]): void` | `console.profile` with the `PROFILE` prefix |
 | `logger.profileEnd` | `profileEnd(...args: unknown[]): void` | `console.profileEnd` with the `PROFILE_END` prefix |
 | `logger.dir` | `dir(...args: unknown[]): void` | `console.dir` with the `DIR` prefix |
-| `logger._log` etc. | `_<level>(prefix?: keyof typeof PREFIXES, ...args: unknown[]): void` | Same console method as `<level>`, but with the given prefix key (defaults to the level's own prefix). Available for every level above: `_log`, `_debug`, `_info`, `_warn`, `_error`, `_trace`, `_clear`, `_count`, `_countReset`, `_group`, `_groupEnd`, `_time`, `_timeEnd`, `_timeLog`, `_timeStamp`, `_profile`, `_profileEnd`, `_dir` |
+| `logger._log` etc. | `_<level>(prefix?: string, ...args: unknown[]): void` | Same console method as `<level>`, but with the given prefix string (defaults to the `LOG` prefix). Available for every level above: `_log`, `_debug`, `_info`, `_warn`, `_error`, `_trace`, `_clear`, `_count`, `_countReset`, `_group`, `_groupEnd`, `_time`, `_timeEnd`, `_timeLog`, `_timeStamp`, `_profile`, `_profileEnd`, `_dir` |
 | `logger.on` / `logger.off` | `on(): void` / `off(): void` | Enable / disable output |
 | `logger.toggleLogging` | `set toggleLogging(enable: boolean)` | Setter alias for `on()` / `off()` |
 | `createPrefix` | `createPrefix(label: string, color: Colors, bracketColor?: Colors): string` | Build a styled `[LABEL]` prefix with `node:util` `styleText` colors |
