@@ -16,7 +16,7 @@
     "@useful-libs/rl": "workspace:0.1.0"
   },
   "devDependencies": {
-    "tsx": "4.23.13",
+    "tsx": "4.23.16",
     "typescript": "6.0.3"
   }
 }
